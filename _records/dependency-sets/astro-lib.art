@@ -1,0 +1,20 @@
+# Module
+
+## Dependency Set: Astro Lib
+
+**Purpose:** Shared Astro dependencies for library packages.
+
+**Description:** Astro as a peer dependency, with the shared Astro formatting tools used by Astro libraries.
+
+**Target:** `package`
+
+**PackageManager:** `npm`
+
+**PeerDependencies:**
+
+- `astro@7.4.2`
+
+**DevDependencies:**
+
+- `@noodlestan/prettier-config-astro@0.1.1`
+- `prettier-plugin-astro@1.1.0`

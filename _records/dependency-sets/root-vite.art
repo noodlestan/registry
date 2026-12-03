@@ -1,0 +1,17 @@
+# Module
+
+## Dependency Set: Root Vite
+
+**Purpose:** Shared Vite build and test tooling for repository roots.
+
+**Description:** Vite, Vitest, and Vitest coverage tooling used by repository root manifests.
+
+**Target:** `repo`
+
+**PackageManager:** `npm`
+
+**DevDependencies:**
+
+- `vite@8.3.5`
+- `vitest@5.0.5`
+- `@vitest/coverage-v8@5.0.5`

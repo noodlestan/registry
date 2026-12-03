@@ -1,0 +1,15 @@
+# Module
+
+## Dependency Set: Commander CLI
+
+**Purpose:** Shared command-line argument parsing for CLI packages.
+
+**Description:** Commander as a runtime dependency for CLIs that expose command-line interfaces.
+
+**Target:** `package`
+
+**PackageManager:** `npm`
+
+**Dependencies:**
+
+- `commander@12.0.0`

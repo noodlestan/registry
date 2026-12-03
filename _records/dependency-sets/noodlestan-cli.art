@@ -1,0 +1,16 @@
+# Module
+
+## Dependency Set: Noodlestan CLI
+
+**Purpose:** Shared Art Lib packages for Noodlestan command-line tooling.
+
+**Description:** Art Lib configuration and logging packages used by the Noodlestan workspace CLI.
+
+**Target:** `package`
+
+**PackageManager:** `npm`
+
+**Dependencies:**
+
+- `@art-lib/config@0.0.2`
+- `@art-lib/logger@0.0.1`

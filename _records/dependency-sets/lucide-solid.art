@@ -1,0 +1,15 @@
+# Module
+
+## Dependency Set: Lucide Solid
+
+**Purpose:** Shared Lucide icons for SolidJS packages.
+
+**Description:** Lucide Solid as a peer dependency for packages that provide or consume SolidJS UI components.
+
+**Target:** `package`
+
+**PackageManager:** `npm`
+
+**PeerDependencies:**
+
+- `lucide-solid@1.61.0`

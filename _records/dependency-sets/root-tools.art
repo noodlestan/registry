@@ -1,0 +1,16 @@
+# Module
+
+## Dependency Set: Root Tools
+
+**Purpose:** Shared repository-root tooling.
+
+**Description:** Pinned Git hooks and task orchestration used by repository root manifests.
+
+**Target:** `repo`
+
+**PackageManager:** `npm`
+
+**DevDependencies:**
+
+- `lefthook@2.2.2`
+- `turbo@2.11.10`

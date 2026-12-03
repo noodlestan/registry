@@ -1,0 +1,20 @@
+# Module
+
+## Dependency Set: SolidJS Lib
+
+**Purpose:** Shared SolidJS dependencies for library packages.
+
+**Description:** SolidJS as a peer dependency, with the Vite Solid plugins used to build SolidJS libraries.
+
+**Target:** `package`
+
+**PackageManager:** `npm`
+
+**PeerDependencies:**
+
+- `solid-js@1.9.17`
+
+**DevDependencies:**
+
+- `vite-plugin-solid@2.11.14`
+- `vite-plugin-solid-svg@0.8.1`

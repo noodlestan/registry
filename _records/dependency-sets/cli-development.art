@@ -1,0 +1,15 @@
+# Module
+
+## Dependency Set: CLI Development
+
+**Purpose:** Shared development tooling for CLI packages.
+
+**Description:** The Noodlestan esbuild wrapper used to build CLI packages.
+
+**Target:** `package`
+
+**PackageManager:** `npm`
+
+**DevDependencies:**
+
+- `@noodlestan/esbuild@0.1.1`

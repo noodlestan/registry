@@ -1,0 +1,16 @@
+# Module
+
+## Dependency Set: Root Lint
+
+**Purpose:** Shared formatting configuration for repository roots.
+
+**Description:** Prettier and the Noodlestan Prettier configuration used by repository root manifests.
+
+**Target:** `repo`
+
+**PackageManager:** `npm`
+
+**DevDependencies:**
+
+- `prettier@3.9.10`
+- `@noodlestan/prettier-config@0.1.1`

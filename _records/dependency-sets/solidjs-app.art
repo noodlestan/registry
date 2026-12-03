@@ -1,0 +1,20 @@
+# Module
+
+## Dependency Set: SolidJS App
+
+**Purpose:** Shared SolidJS dependencies for application packages.
+
+**Description:** SolidJS as an application dependency, with the Vite Solid plugins used to build SolidJS applications.
+
+**Target:** `package`
+
+**PackageManager:** `npm`
+
+**Dependencies:**
+
+- `solid-js@1.9.17`
+
+**DevDependencies:**
+
+- `vite-plugin-solid@2.11.14`
+- `vite-plugin-solid-svg@0.8.1`
