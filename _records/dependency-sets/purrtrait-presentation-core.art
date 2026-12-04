@@ -1,0 +1,17 @@
+# Module
+
+## Dependency Set: Purrtrait Presentation Core
+
+**Purpose:** Shared Purrtrait renderers for presenting source and documentation.
+
+**Description:** Code, JSDoc, and TypeScript renderers used to present source and documentation.
+
+**Target:** `package`
+
+**PackageManager:** `npm`
+
+**Dependencies:**
+
+- `@purrtrait/code-renderer@0.0.11`
+- `@purrtrait/jsdoc-renderer@0.0.2`
+- `@purrtrait/lang-ts@0.0.12`

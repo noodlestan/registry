@@ -1,0 +1,20 @@
+# Module
+
+## Dependency Set: Purrception Extraction CLI
+
+**Purpose:** Shared Purrception packages for extracting source metadata in CLI packages.
+
+**Description:** TypeScript extraction and entity primitives used by the extraction CLI, with filesystem extraction as a development dependency.
+
+**Target:** `package`
+
+**PackageManager:** `npm`
+
+**Dependencies:**
+
+- `@purrception/lang-ts-extract@0.1.1`
+- `@purrception/primitives@0.1.0`
+
+**DevDependencies:**
+
+- `@purrception/source-fs@0.1.1`

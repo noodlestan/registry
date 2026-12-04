@@ -63,33 +63,35 @@
       "devDependencies": []
     },
     {
-      "name": "Dependency Set: Purrception Extraction",
-      "purpose": "Shared Purrception packages for extracting and representing source metadata.",
-      "description": "Purrception TypeScript extraction, filesystem extraction, AST, and entity primitives. Filesystem extraction is always a development dependency.",
+      "name": "Dependency Set: Purrception AST Model",
+      "purpose": "Shared Purrception packages for modeling source metadata.",
+      "description": "Lightweight TypeScript AST declarations and entity primitives used by packages that extract and present source metadata.",
       "target": "package",
       "packageManager": "npm",
-      "dependencies": [
-        "@purrception/lang-ts-extract@0.1.1",
-        "@purrception/primitives@0.1.0",
-        "@purrception/lang-ts@0.1.1"
-      ],
+      "dependencies": ["@purrception/lang-ts@0.1.1", "@purrception/primitives@0.1.0"],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Dependency Set: Purrception Extraction CLI",
+      "purpose": "Shared Purrception packages for extracting source metadata in CLI packages.",
+      "description": "TypeScript extraction and entity primitives used by the extraction CLI, with filesystem extraction as a development dependency.",
+      "target": "package",
+      "packageManager": "npm",
+      "dependencies": ["@purrception/lang-ts-extract@0.1.1", "@purrception/primitives@0.1.0"],
       "peerDependencies": [],
       "devDependencies": ["@purrception/source-fs@0.1.1"]
     },
     {
-      "name": "Dependency Set: Purrtrait Presentation",
-      "purpose": "Shared Purrtrait packages for presenting source and documentation.",
-      "description": "Purrtrait components, code and JSDoc renderers, TypeScript support, SolidJS renderers, and editable TSX views.",
+      "name": "Dependency Set: Purrtrait Presentation Core",
+      "purpose": "Shared Purrtrait renderers for presenting source and documentation.",
+      "description": "Code, JSDoc, and TypeScript renderers used to present source and documentation.",
       "target": "package",
       "packageManager": "npm",
       "dependencies": [
-        "@purrtrait/astro-components@0.0.1",
-        "@purrtrait/client-tsx@0.0.11",
         "@purrtrait/code-renderer@0.0.11",
         "@purrtrait/jsdoc-renderer@0.0.2",
-        "@purrtrait/lang-ts@0.0.12",
-        "@purrtrait/solid-code@0.0.13",
-        "@purrtrait/view-tsx@0.0.11"
+        "@purrtrait/lang-ts@0.0.12"
       ],
       "peerDependencies": [],
       "devDependencies": []
@@ -161,6 +163,16 @@
       "dependencies": [],
       "peerDependencies": ["solid-js@1.9.17"],
       "devDependencies": ["vite-plugin-solid@2.11.14", "vite-plugin-solid-svg@0.8.1"]
+    },
+    {
+      "name": "Dependency Set: Vitest",
+      "purpose": "Shared Vitest test tooling for package manifests.",
+      "description": "Vitest as a development dependency for packages that use Vitest tests.",
+      "target": "package",
+      "packageManager": "npm",
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": ["vitest@5.0.5"]
     }
   ]
 }

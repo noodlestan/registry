@@ -1,0 +1,15 @@
+# Module
+
+## Dependency Set: Vitest
+
+**Purpose:** Shared Vitest test tooling for package manifests.
+
+**Description:** Vitest as a development dependency for packages that use Vitest tests.
+
+**Target:** `package`
+
+**PackageManager:** `npm`
+
+**DevDependencies:**
+
+- `vitest@5.0.5`

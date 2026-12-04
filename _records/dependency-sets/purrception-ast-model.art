@@ -1,0 +1,16 @@
+# Module
+
+## Dependency Set: Purrception AST Model
+
+**Purpose:** Shared Purrception packages for modeling source metadata.
+
+**Description:** Lightweight TypeScript AST declarations and entity primitives used by packages that extract and present source metadata.
+
+**Target:** `package`
+
+**PackageManager:** `npm`
+
+**Dependencies:**
+
+- `@purrception/lang-ts@0.1.1`
+- `@purrception/primitives@0.1.0`
