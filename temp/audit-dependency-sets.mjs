@@ -1,239 +1,391 @@
 #!/usr/bin/env node
-// Throwaway audit: checks the curated decision file against the inventory.
-// Read-only. Never opens a manifest. Writes only temp/audit-dependency-sets.md.
+// Audit the decision-file mapping against the committed inventory and Registry sets.
+// Read-only inputs: dependency-set records, the decision attachment, and inputs.json.
+// Never opens a package manifest; writes only temp/audit-dependency-sets.md.
 import { readFileSync, readdirSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import prettier from 'prettier';
 
 const WORKSPACE = process.env.WORKSPACE || process.cwd();
 const REGISTRY = join(WORKSPACE, 'checkouts/registry');
+const MANAGEMENT = join(WORKSPACE, 'checkouts/management');
 const DATA = join(REGISTRY, 'temp/data');
+const RECORDS = join(REGISTRY, '_records/dependency-sets');
+const DECISIONS = join(
+	MANAGEMENT,
+	'_backlog/3-now/plan-poc-manifest-registry/plan__dependency-sets-decisions.md',
+);
 const OUT = join(REGISTRY, 'temp/audit-dependency-sets.md');
 
-// name -> { target, deps:{name:ver}, peers:{}, devs:{} }  (pins from §1 / §1.1)
-const SETS = {
-	'Root Tools': { target: 'repo', devs: { lefthook: '2.2.2', turbo: '2.11.10' } },
-	'Root TS': {
-		target: 'repo',
-		devs: {
-			typescript: '5.9.3',
-			eslint: '8.57.1',
-			'@noodlestan/eslint-config': '0.0.9',
-			'@noodlestan/tsconfig': '0.2.1',
-			'@noodlestan/conventions-typescript': '0.1.0',
-			'@noodlestan/conventions-unit-tests': '0.1.0',
-			'@types/node': '24.13.0',
-		},
-	},
-	'Root Lint': {
-		target: 'repo',
-		devs: { prettier: '3.9.10', '@noodlestan/prettier-config': '0.1.1' },
-	},
-	'Root Vite': {
-		target: 'repo',
-		devs: { vite: '8.3.5', vitest: '5.0.5', '@vitest/coverage-v8': '5.0.5' },
-	},
-	'SolidJS Lib': {
-		target: 'package',
-		peers: { 'solid-js': '1.9.17' },
-		devs: { 'vite-plugin-solid': '2.11.14', 'vite-plugin-solid-svg': '0.8.1' },
-	},
-	'SolidJS App': {
-		target: 'package',
-		deps: { 'solid-js': '1.9.17' },
-		devs: { 'vite-plugin-solid': '2.11.14', 'vite-plugin-solid-svg': '0.8.1' },
-	},
-	'Astro Lib': {
-		target: 'package',
-		peers: { astro: '7.4.2' },
-		devs: { '@noodlestan/prettier-config-astro': '0.1.1', 'prettier-plugin-astro': '1.1.0' },
-	},
-	'Astro App': {
-		target: 'package',
-		deps: { astro: '7.4.2' },
-		devs: { '@noodlestan/prettier-config-astro': '0.1.1', 'prettier-plugin-astro': '1.1.0' },
-	},
-	'CLI Development': { target: 'package', devs: { '@noodlestan/esbuild': '0.1.1' } },
-	'Lucide Solid': { target: 'package', peers: { 'lucide-solid': '1.61.0' } },
-	'Commander CLI': { target: 'package', deps: { commander: '12.0.0' } },
-	'Noodlestan CLI': {
-		target: 'package',
-		deps: {
-			'@art-lib/config': '0.0.2',
-			'@art-lib/logger': '0.0.1',
-			'@art-lib/operations': '0.0.1',
-		},
-	},
-};
+function parseFields(text) {
+	const lines = text.split(/\r?\n/);
+	const fields = new Map();
+	for (let i = 0; i < lines.length; i++) {
+		const match = lines[i].match(/^\*\*(.+?):\*\*\s*(.*)$/);
+		if (!match) continue;
+		const key = match[1];
+		const inline = match[2].trim();
+		if (inline) {
+			fields.set(key, inline.replace(/^`|`$/g, ''));
+			continue;
+		}
+		const values = [];
+		for (let j = i + 1; j < lines.length && !/^\*\*/.test(lines[j]); j++) {
+			const item = lines[j].match(/^- `([^`]+)`\s*$/);
+			if (item) values.push(item[1]);
+		}
+		fields.set(key, values);
+	}
+	return fields;
+}
 
-// one-offs (§2) — reported, never gaps
-const ONEOFFS = new Set([
-	'tsx',
-	'nunjucks',
-	'simple-git',
-	'chokidar',
-	'perfect-debounce',
-	'marked',
-	'shiki',
-	'sass',
-	'sass-embedded',
-	'dotenv',
-	'i18next',
-	'babel-plugin-jsx-dom-expressions',
-	'@solidjs/router',
-	'@babel/standalone',
-	'assert',
-	'csstype',
-	'ts-deepmerge',
-	'@solid-primitives/intersection-observer',
-	'@solid-primitives/map',
-	'@solid-primitives/mutation-observer',
-	'@solid-primitives/refs',
-	'@solid-primitives/resize-observer',
-	'@solid-primitives/set',
-	'@solid-primitives/storage',
-	'@astrojs/mdx',
-	'@astrojs/solid-js',
-]);
+function parseSetRecord(file) {
+	const text = readFileSync(join(RECORDS, file), 'utf8');
+	const name = text.match(/^## Dependency Set: (.+)$/m)?.[1];
+	const f = parseFields(text);
+	const parseMembers = key =>
+		(f.get(key) || []).map(value => {
+			const at = value.lastIndexOf('@');
+			return { name: value.slice(0, at), version: value.slice(at + 1), kind: key };
+		});
+	return {
+		name,
+		target: f.get('Target'),
+		packageManager: f.get('PackageManager'),
+		dependencies: parseMembers('Dependencies'),
+		peerDependencies: parseMembers('PeerDependencies'),
+		devDependencies: parseMembers('DevDependencies'),
+	};
+}
 
-const ROOT4 = ['Root Tools', 'Root TS', 'Root Lint', 'Root Vite'];
-const ROOT3 = ['Root Tools', 'Root TS', 'Root Lint'];
-const ROOT2 = ['Root Tools', 'Root Lint'];
-const SOLID_LIB = ['SolidJS Lib'];
-const SOLID_LIB_LUCIDE = ['SolidJS Lib', 'Lucide Solid'];
+function rowsBetween(text, startHeading, endHeading) {
+	const start = text.indexOf(startHeading);
+	if (start < 0) throw new Error(`Decision section not found: ${startHeading}`);
+	const tail = text.slice(start + startHeading.length);
+	const end = endHeading ? tail.indexOf(endHeading) : -1;
+	return (end < 0 ? tail : tail.slice(0, end))
+		.split(/\r?\n/)
+		.filter(line => line.trim().startsWith('|'))
+		.map(line =>
+			line
+				.trim()
+				.split('|')
+				.slice(1, -1)
+				.map(cell => cell.trim()),
+		)
+		.filter(
+			cells =>
+				cells.length >= 2 &&
+				!cells[0].startsWith('-') &&
+				!['Root', 'Package', 'Name'].includes(cells[0]),
+		);
+}
 
-// mapping (§3): repo -> sets for root; "repo/path" -> sets for packages
-const ROOT_MAP = {
-	'art-boards': ROOT4,
-	'art-domains': ROOT3,
-	'art-js': ROOT4,
-	'art-lib': ROOT4,
-	'art-md': ROOT4,
-	'art-works': ROOT4,
-	artificials: ROOT3,
-	artisans: ROOT3,
-	commons: ROOT2,
-	conventions: ROOT3,
-	management: ROOT2,
-	'no-comply': ROOT4,
-	'noodlestan-web': ROOT4,
-	ops: ROOT2,
-	purrception: ROOT4,
-	purrfect: ROOT3,
-	purrfiles: ROOT4,
-	purrpose: ROOT4,
-	purrtrait: ROOT4,
-	registry: ROOT2,
-};
-const PKG_MAP = {
-	'art-lib/libs/operations': ['Noodlestan CLI'],
-	'art-md/cli/bin': ['Commander CLI'],
-	'art-works/cli/workspace': ['Commander CLI', 'Noodlestan CLI'],
-	'artificials/apps/art-md-web': ['SolidJS App', 'Astro App'],
-	'no-comply/apps/standard-ui-demo': ['SolidJS App', 'Lucide Solid'],
-	'no-comply/libs/solid-accessibility': SOLID_LIB,
-	'no-comply/libs/solid-composables': SOLID_LIB_LUCIDE,
-	'no-comply/libs/solid-contexts': SOLID_LIB_LUCIDE,
-	'no-comply/libs/solid-dev-tools': SOLID_LIB_LUCIDE,
-	'no-comply/libs/solid-primitives': SOLID_LIB,
-	'no-comply/libs/standard-ui': SOLID_LIB_LUCIDE,
-	'noodlestan-web/apps/noodlestan-web': ['Astro App'],
-	'noodlestan-web/packages/astro-components': ['Astro Lib'],
-	'purrpose/libs/client-babel-preset-solidjs': SOLID_LIB,
-	'purrpose/libs/solid-shiki-service': SOLID_LIB,
-	'purrtrait/libs/astro-components': ['Astro Lib'],
-	'purrtrait/libs/solid-code': SOLID_LIB,
-};
+function parseRootMap(text) {
+	const map = new Map();
+	for (const [repo, value] of rowsBetween(
+		text,
+		'### 3.1 Repo roots (20)',
+		'### 3.2 Packages (60)',
+	)) {
+		map.set(repo, value === '—' ? [] : value.split(',').map(x => x.trim()));
+	}
+	return map;
+}
 
-const KINDS = ['dependencies', 'devDependencies', 'peerDependencies'];
-const short = m =>
-	m.path === 'package.json' ? 'repo root' : m.path.replace(/\/package\.json$/, '');
+function parsePackageMap(text) {
+	const map = new Map();
+	for (const [group, value] of rowsBetween(
+		text,
+		'### 3.2 Packages (60)',
+		'## 4. Decisions carried in',
+	)) {
+		const parts = group.split(',').map(x => x.trim());
+		const firstSlash = parts[0].indexOf('/');
+		if (firstSlash < 1) throw new Error(`Malformed package mapping row: ${group}`);
+		const repo = parts[0].slice(0, firstSlash);
+		const firstPath = parts[0].slice(firstSlash + 1);
+		const parent = firstPath.includes('/') ? firstPath.slice(0, firstPath.lastIndexOf('/')) : '';
+		const paths = [
+			firstPath,
+			...parts.slice(1).map(p => (p.includes('/') || !parent ? p : `${parent}/${p}`)),
+		];
+		const sets =
+			value === '—' ? [] : value.split(',').map(x => x.trim().replace(/\s+\(candidate\)$/, ''));
+		for (const p of paths) map.set(`${repo}/${p.replace(/^\/+/, '')}`, sets);
+	}
+	return map;
+}
 
+function parseOneOffs(text) {
+	const map = new Map();
+	for (const [name, versionsCell] of rowsBetween(
+		text,
+		'## 2. One-offs — informal, not enforced',
+		'## 3. Set-to-manifest mapping',
+	)) {
+		const versions = [...versionsCell.matchAll(/`([^`]+)`/g)].map(m => m[1]);
+		map.set(name.replace(/^`|`$/g, ''), new Set(versions));
+	}
+	return map;
+}
+
+function parseCandidateSets(text) {
+	const map = new Map();
+	for (const [name, target, membersCell] of rowsBetween(
+		text,
+		'### 1.2 Proposed sets — pending approval',
+		'## 2. One-offs — informal, not enforced',
+	)) {
+		const candidate = { target, dependencies: [], peerDependencies: [], devDependencies: [] };
+		for (const match of membersCell.matchAll(/\b(dep|peer|dev):\s*((?:`[^`]+`(?:,\s*)?)+)/g)) {
+			const kind = { dep: 'dependencies', peer: 'peerDependencies', dev: 'devDependencies' }[
+				match[1]
+			];
+			for (const member of match[2].matchAll(/`([^`]+)`/g)) {
+				const value = member[1];
+				const at = value.lastIndexOf('@');
+				candidate[kind].push({ name: value.slice(0, at), version: value.slice(at + 1), kind });
+			}
+		}
+		map.set(name.replace(/\s+\(candidate\)$/, ''), candidate);
+	}
+	return map;
+}
+
+const decisions = readFileSync(DECISIONS, 'utf8');
+const rootMap = parseRootMap(decisions);
+const packageMap = parsePackageMap(decisions);
+const oneOffs = parseOneOffs(decisions);
+const candidateSets = parseCandidateSets(decisions);
+const setFiles = readdirSync(RECORDS)
+	.filter(f => f.endsWith('.art'))
+	.sort();
+const sets = new Map(
+	setFiles.map(file => {
+		const record = parseSetRecord(file);
+		return [record.name, record];
+	}),
+);
+const unused = new Map([['art-md/libs/parser', new Set(['@purrception/lang-ts-extract'])]]);
+const kinds = ['dependencies', 'devDependencies', 'peerDependencies'];
 const stats = {
-	missing: 0,
-	version: 0,
-	type: 0,
-	unknown: 0,
-	oneoff: 0,
 	manifests: 0,
-	setsChecked: 0,
+	roots: 0,
+	packages: 0,
+	mapped: 0,
+	unmapped: 0,
+	setChecks: 0,
+	ok: 0,
+	missing: 0,
+	versionMismatch: 0,
+	typeMismatch: 0,
+	setConflict: 0,
+	unknown: 0,
+	oneOffMatch: 0,
+	oneOffVersionMismatch: 0,
+	excludedUnused: 0,
+	mappingErrors: 0,
+	candidateChecks: 0,
+	candidateExact: 0,
+	candidateMissing: 0,
+	candidateVersionMismatch: 0,
+	candidateTypeMismatch: 0,
 };
-const lines = [];
+const usage = new Map([...sets.keys()].map(name => [name, 0]));
+const candidateUsage = new Map([...candidateSets.keys()].map(name => [name, 0]));
+const report = [];
+const mappingErrors = [];
 
-for (const owner of readdirSync(DATA)) {
-	const op = join(DATA, owner);
-	if (!statSync(op).isDirectory()) continue;
-	for (const repo of readdirSync(op)) {
-		const file = join(op, repo, 'inputs.json');
-		if (!existsSync(file)) continue;
-		const inv = JSON.parse(readFileSync(file, 'utf8'));
+for (const owner of readdirSync(DATA).sort()) {
+	const ownerDir = join(DATA, owner);
+	if (!statSync(ownerDir).isDirectory()) continue;
+	for (const repo of readdirSync(ownerDir).sort()) {
 		if (repo === 'workspace-tooling') continue;
+		const inventoryFile = join(ownerDir, repo, 'inputs.json');
+		if (!existsSync(inventoryFile)) continue;
+		const inventory = JSON.parse(readFileSync(inventoryFile, 'utf8'));
+		if (inventory.schemaVersion !== 2)
+			mappingErrors.push(`${repo}: unsupported inventory schemaVersion ${inventory.schemaVersion}`);
 		const blocks = [];
-		for (const m of inv.manifests) {
+		const manifests = [...inventory.manifests].sort((a, b) => a.path.localeCompare(b.path));
+		for (const m of manifests) {
 			stats.manifests++;
 			const isRoot = m.path === 'package.json';
-			const key = isRoot ? null : `${repo}/${m.path.replace(/\/package\.json$/, '')}`;
-			const adopted = isRoot ? ROOT_MAP[repo] || [] : PKG_MAP[key] || [];
-			const actual = {};
-			for (const k of KINDS)
-				for (const [n, v] of Object.entries(m[k] || {})) actual[n] = { v, kind: k };
-			const expected = {};
-			for (const s of adopted) {
-				stats.setsChecked++;
-				const def = SETS[s];
-				for (const [k, label] of [
-					['deps', 'dependencies'],
-					['peers', 'peerDependencies'],
-					['devs', 'devDependencies'],
-				])
-					for (const [n, v] of Object.entries(def[k] || {}))
-						expected[n] = { v, kind: label, set: s };
+			const key = isRoot ? repo : `${repo}/${m.path.replace(/\/package\.json$/, '')}`;
+			if (isRoot) stats.roots++;
+			else stats.packages++;
+			const adopted = isRoot ? rootMap.get(repo) : packageMap.get(key);
+			if (adopted === undefined) {
+				stats.unmapped++;
+				mappingErrors.push(`No mapping row for ${key}`);
+			} else {
+				stats.mapped++;
 			}
-			const setLines = [];
-			for (const s of adopted) {
-				const def = SETS[s];
-				const parts = [];
-				for (const [k, label] of [
-					['deps', 'dependencies'],
-					['peers', 'peerDependencies'],
-					['devs', 'devDependencies'],
-				])
-					for (const [n, v] of Object.entries(def[k] || {})) {
-						const a = actual[n];
-						if (!a) {
-							parts.push(`${n} is added`);
-							stats.missing++;
-						} else if (a.kind !== label) {
-							parts.push(`${n} ${a.kind} vs ${label}`);
-							stats.type++;
-						} else if (a.v !== v) {
-							parts.push(`${n} ${a.v} != ${v}`);
-							stats.version++;
+			const selectedSets = adopted || [];
+			const actual = new Map();
+			for (const kind of kinds) {
+				for (const [name, version] of Object.entries(m[kind] || {})) {
+					const entries = actual.get(name) || [];
+					entries.push({ kind, version });
+					actual.set(name, entries);
+				}
+			}
+			const expected = new Map();
+			const candidateNames = new Set();
+			const candidateLines = [];
+			for (const setName of selectedSets) {
+				const set = sets.get(setName);
+				if (!set) {
+					const candidate = candidateSets.get(setName);
+					if (candidate) {
+						if (candidate.target !== (isRoot ? 'repo' : 'package'))
+							mappingErrors.push(`${key}: target mismatch for candidate ${setName}`);
+						candidateUsage.set(setName, (candidateUsage.get(setName) || 0) + 1);
+						const results = [];
+						for (const kind of kinds) {
+							for (const member of candidate[kind]) {
+								candidateNames.add(member.name);
+								stats.candidateChecks++;
+								const actuals = actual.get(member.name) || [];
+								if (!actuals.length) {
+									results.push(`${member.name} would be added (${kind} ${member.version})`);
+									stats.candidateMissing++;
+								} else if (actuals.some(a => a.kind === kind && a.version === member.version)) {
+									stats.candidateExact++;
+								} else {
+									const sameKind = actuals.find(a => a.kind === kind);
+									if (sameKind) {
+										results.push(
+											`${member.name} version ${sameKind.version} → ${member.version} (${kind})`,
+										);
+										stats.candidateVersionMismatch++;
+									} else {
+										results.push(
+											`${member.name} kind ${actuals.map(a => a.kind).join('/')} → ${kind} (${member.version})`,
+										);
+										stats.candidateTypeMismatch++;
+									}
+								}
+							}
 						}
+						candidateLines.push(
+							`- Candidate ${setName} — ${results.length ? results.join('; ') : 'exact match'}`,
+						);
+						continue;
 					}
-				setLines.push(`- ${s} - ${parts.length ? parts.join('; ') : 'OK'}`);
-			}
-			const unknown = [];
-			for (const [n, a] of Object.entries(actual)) {
-				if (expected[n]) continue;
-				if (ONEOFFS.has(n)) {
-					stats.oneoff++;
+					mappingErrors.push(`${key}: unknown set ${setName}`);
 					continue;
 				}
-				unknown.push(`${n}@${a.v}`);
-				stats.unknown++;
+				if (set.target !== (isRoot ? 'repo' : 'package'))
+					mappingErrors.push(`${key}: target mismatch for ${setName}`);
+				usage.set(setName, (usage.get(setName) || 0) + 1);
+				stats.setChecks++;
+				for (const kind of kinds) {
+					for (const member of set[kind]) {
+						const entries = expected.get(member.name) || [];
+						entries.push({ ...member, set: setName });
+						expected.set(member.name, entries);
+					}
+				}
 			}
+			const setLines = [];
+			for (const setName of selectedSets) {
+				const set = sets.get(setName);
+				if (!set) continue;
+				const results = [];
+				for (const kind of kinds) {
+					for (const member of set[kind]) {
+						if (unused.get(key)?.has(member.name)) {
+							results.push(`${member.name} excluded as unused by decision`);
+							stats.excludedUnused++;
+							continue;
+						}
+						const actuals = actual.get(member.name) || [];
+						if (actuals.length === 0) {
+							results.push(`${member.name} is added (${kind} ${member.version})`);
+							stats.missing++;
+							continue;
+						}
+						const exact = actuals.some(a => a.kind === kind && a.version === member.version);
+						if (exact) {
+							stats.ok++;
+							continue;
+						}
+						const sameKind = actuals.find(a => a.kind === kind);
+						if (sameKind) {
+							results.push(
+								`${member.name} version ${sameKind.version} → ${member.version} (${kind})`,
+							);
+							stats.versionMismatch++;
+						} else {
+							results.push(
+								`${member.name} kind ${actuals.map(a => a.kind).join('/')} → ${kind} (${member.version})`,
+							);
+							stats.typeMismatch++;
+						}
+					}
+				}
+				setLines.push(`- ${setName} — ${results.length ? results.join('; ') : 'OK'}`);
+			}
+			for (const [name, reqs] of expected) {
+				const signatures = new Set(reqs.map(r => `${r.kind}:${r.version}`));
+				if (signatures.size > 1) {
+					setLines.push(
+						`- SET CONFLICT ${name}: ${reqs.map(r => `${r.set}=${r.kind}@${r.version}`).join(', ')}`,
+					);
+					stats.setConflict++;
+				}
+			}
+			const claimed = new Set([...expected.keys(), ...candidateNames]);
+			const exclusions = unused.get(key) || new Set();
+			const oneOffLines = [];
+			const uncovered = [];
+			for (const [name, actuals] of actual) {
+				if (claimed.has(name)) continue;
+				if (exclusions.has(name)) {
+					oneOffLines.push(`${name} excluded as unused by decision`);
+					stats.excludedUnused++;
+					continue;
+				}
+				const allowed = oneOffs.get(name);
+				for (const a of actuals) {
+					if (allowed) {
+						if (allowed.has(a.version)) {
+							oneOffLines.push(`${name}@${a.version} (${a.kind})`);
+							stats.oneOffMatch++;
+						} else {
+							oneOffLines.push(
+								`${name}@${a.version} (${a.kind}) — one-off version not listed; expected ${[...allowed].join(', ')}`,
+							);
+							stats.oneOffVersionMismatch++;
+						}
+					} else {
+						uncovered.push(`${name}@${a.version} (${a.kind})`);
+						stats.unknown++;
+					}
+				}
+			}
+			const shortPath = isRoot ? 'repo root' : m.path.replace(/\/package\.json$/, '');
 			blocks.push(
-				`### ${short(m)} – ${m.path}\nis\n${setLines.length ? setLines.join('\n') : '(no sets adopted)'}${unknown.length ? `\n\ndeps not covered by set\n${[...new Set(unknown)].map(u => `- ${u}`).join('\n')}` : ''}`,
+				`### ${shortPath} – ${m.path}\nis\n${setLines.length ? setLines.join('\n') : '(no sets adopted)'}${candidateLines.length ? `\n\ncandidate sets\n${candidateLines.join('\n')}` : ''}${oneOffLines.length ? `\n\none-offs covered\n${oneOffLines.map(x => `- ${x}`).join('\n')}` : ''}${uncovered.length ? `\ndeps not covered by set\n${uncovered.map(x => `- ${x}`).join('\n')}` : ''}`,
 			);
 		}
-		if (blocks.length) {
-			lines.push(`## ${repo}\n`);
-			lines.push(...blocks, '');
-		}
+		if (blocks.length) report.push(`## ${repo}\n\n${blocks.join('\n\n')}`);
 	}
 }
 
-const summary = `# Dependency-set audit\n\nRead-only, generated from the inventory. Manifests: ${stats.manifests} · set checks: ${stats.setsChecked} · missing: ${stats.missing} · version mismatch: ${stats.version} · type mismatch: ${stats.type} · unknown: ${stats.unknown} · one-off hits: ${stats.oneoff}\n\n`;
-writeFileSync(OUT, summary + lines.join('\n'), 'utf8');
-console.log(summary.trim());
-console.log('wrote ' + OUT);
+const unusedSets = [...usage].filter(([, count]) => count === 0).map(([name]) => name);
+const unusedCandidateSets = [...candidateUsage]
+	.filter(([, count]) => count === 0)
+	.map(([name]) => name);
+stats.mappingErrors = mappingErrors.length;
+const summary = `# Dependency-set audit\n\nInventory-derived, read-only audit; source manifests are never opened. All missing members and candidate differences are proposals for review, not authorization to edit manifests. Scope: ${stats.roots} roots + ${stats.packages} packages = ${stats.manifests} manifests; ${stats.mapped} mapped, ${stats.unmapped} missing mapping rows. Existing-set mapping checks: ${stats.setChecks} · exact: ${stats.ok} · missing: ${stats.missing} · version mismatch: ${stats.versionMismatch} · type mismatch: ${stats.typeMismatch} · conflicting set pins/kinds: ${stats.setConflict} · candidate checks: ${stats.candidateChecks} (exact ${stats.candidateExact}, would add ${stats.candidateMissing}, version ${stats.candidateVersionMismatch}, kind ${stats.candidateTypeMismatch}) · one-off matches: ${stats.oneOffMatch} · one-off version mismatches: ${stats.oneOffVersionMismatch} · unused exclusions: ${stats.excludedUnused} · uncovered dependencies: ${stats.unknown}.\n\n## Mapping and configuration issues\n\n${[...mappingErrors.map(x => `- ${x}`), ...unusedSets.map(x => `- No adopters assigned to set: ${x}`), ...unusedCandidateSets.map(x => `- No adopters mapped to candidate set: ${x}`)].join('\n') || '- None.'}\n\n`;
+const config = await prettier.resolveConfig(OUT);
+const formatted = await prettier.format(summary + report.join('\n\n'), {
+	...config,
+	filepath: OUT,
+});
+writeFileSync(OUT, formatted, 'utf8');
+console.log(summary.split('\n')[2]);
+console.log(`Wrote ${OUT}`);
