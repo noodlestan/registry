@@ -6,7 +6,7 @@
 
 **Endpoint:** `data/dependency-sets.json`
 
-**Schema:** `schema/v1/dependency-sets.schema.json` (planned)
+**Schema:** [`schema/v1/dependency-sets.schema.json`](../../../schema/v1/dependency-sets.schema.json)
 
 ## Rationale
 
