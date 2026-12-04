@@ -18,6 +18,12 @@
       "description": "Projects in the workspace.",
       "url": "./projects.json",
       "schema": "https://raw.githubusercontent.com/noodlestan/registry/main/schema/v1/projects.schema.json"
+    },
+    {
+      "name": "Packages",
+      "description": "Public packages and their manifest metadata.",
+      "url": "./packages.json",
+      "schema": "https://raw.githubusercontent.com/noodlestan/registry/main/schema/v1/packages.schema.json"
     }
   ]
 }

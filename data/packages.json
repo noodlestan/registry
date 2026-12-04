@@ -1,0 +1,683 @@
+{
+  "schema": "noodlestan.registry.packages/1",
+  "snapshot": "2026-12-03",
+  "packages": [
+    {
+      "name": "Package: Bundler",
+      "canonical": "@art-js/bundler",
+      "owner": "Project: Art JS",
+      "repository": "noodlestan/art-js",
+      "license": "MIT",
+      "keywords": ["library", "bundler", "build", "art", "markdown", "ast"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Package: Program",
+      "canonical": "@art-js/program",
+      "owner": "Project: Art JS",
+      "repository": "noodlestan/art-js",
+      "license": "MIT",
+      "keywords": ["library", "programs", "execution", "art", "markdown", "ast"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Package: Records",
+      "canonical": "@art-js/test-records",
+      "owner": "Project: Art JS",
+      "repository": "noodlestan/art-js",
+      "license": "MIT",
+      "keywords": ["cli", "records", "testing", "art", "markdown", "ast"],
+      "dependencies": [
+        "@art-js/records@*",
+        "@art-lib/fs-records@0.0.3",
+        "@art-md/codec@0.0.5",
+        "@art-md/primitives@0.0.7"
+      ],
+      "peerDependencies": [],
+      "devDependencies": ["vitest@5.0.5"]
+    },
+    {
+      "name": "Package: Validator",
+      "canonical": "@art-js/validator",
+      "owner": "Project: Art JS",
+      "repository": "noodlestan/art-js",
+      "license": "MIT",
+      "keywords": ["library", "validation", "art", "markdown", "ast"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Package: Bin",
+      "canonical": "@art-js/bin",
+      "owner": "Project: Art JS",
+      "repository": "noodlestan/art-js",
+      "license": "MIT",
+      "keywords": ["cli", "build", "art", "markdown", "ast"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Package: Dev Server",
+      "canonical": "@art-js/dev-server",
+      "owner": "Project: Art JS",
+      "repository": "noodlestan/art-js",
+      "license": "MIT",
+      "keywords": ["cli", "dev-server", "art", "markdown", "ast"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Package: Watcher",
+      "canonical": "@art-js/watcher",
+      "owner": "Project: Art JS",
+      "repository": "noodlestan/art-js",
+      "license": "MIT",
+      "keywords": ["cli", "file-watcher", "art", "markdown", "ast"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Package: Art Lib FS Records",
+      "canonical": "@art-lib/fs-records",
+      "owner": "Project: Art Lib",
+      "repository": "noodlestan/art-lib",
+      "license": "MIT",
+      "keywords": [
+        "library",
+        "markdown",
+        "records",
+        "file-system",
+        "cli",
+        "tooling",
+        "art",
+        "terminal-apps"
+      ],
+      "dependencies": ["@art-md/primitives@0.0.6"],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.0.3"
+    },
+    {
+      "name": "Package: Parser",
+      "canonical": "@art-md/parser",
+      "owner": "Project: Art MD",
+      "repository": "noodlestan/art-md",
+      "license": "MIT",
+      "keywords": [
+        "library",
+        "parser",
+        "art",
+        "markdown",
+        "ast",
+        "structured-data",
+        "agent-instructions"
+      ],
+      "dependencies": [
+        "@art-md/primitives@0.0.7",
+        "@art-md/constructs@0.0.7",
+        "mdast-util-from-markdown@2.1.0",
+        "unist-util-visit@5.2.0"
+      ],
+      "peerDependencies": [],
+      "devDependencies": [
+        "@noodlestan/purrfiles-extract@0.0.1",
+        "@purrception/lang-ts-extract@0.1.1",
+        "@purrception/source-fs@0.1.1",
+        "@types/mdast@4.0.4",
+        "@types/unist@3.0.3",
+        "tsx@4.23.15",
+        "vitest@5.0.5"
+      ],
+      "version": "0.0.7"
+    },
+    {
+      "name": "Package: Serializer",
+      "canonical": "@art-md/serializer",
+      "owner": "Project: Art MD",
+      "repository": "noodlestan/art-md",
+      "license": "MIT",
+      "keywords": [
+        "library",
+        "serializer",
+        "art",
+        "markdown",
+        "ast",
+        "structured-data",
+        "agent-instructions"
+      ],
+      "dependencies": [
+        "@art-md/primitives@0.0.7",
+        "@art-md/constructs@0.0.7",
+        "mdast-util-to-markdown@2.1.0"
+      ],
+      "peerDependencies": [],
+      "devDependencies": ["@types/mdast@4.0.4", "vitest@5.0.5"],
+      "version": "0.0.6"
+    },
+    {
+      "name": "Package: Constructs",
+      "canonical": "@art-md/constructs",
+      "owner": "Project: Art MD",
+      "repository": "noodlestan/art-md",
+      "license": "MIT",
+      "keywords": [
+        "library",
+        "constructs",
+        "art",
+        "markdown",
+        "ast",
+        "structured-data",
+        "agent-instructions"
+      ],
+      "dependencies": [
+        "@art-md/primitives@0.0.7",
+        "mdast-util-from-markdown@2.1.0",
+        "mdast-util-phrasing@4.1.0"
+      ],
+      "peerDependencies": [],
+      "devDependencies": ["@types/mdast@4.0.4", "@types/unist@3.0.3", "vitest@5.0.5"],
+      "version": "0.0.7"
+    },
+    {
+      "name": "Package: Primitives",
+      "canonical": "@art-md/primitives",
+      "owner": "Project: Art MD",
+      "repository": "noodlestan/art-md",
+      "license": "MIT",
+      "keywords": [
+        "library",
+        "primitives",
+        "art",
+        "markdown",
+        "ast",
+        "structured-data",
+        "agent-instructions"
+      ],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": [
+        "@types/mdast@4.0.4",
+        "@types/unist@3.0.3",
+        "mdast-util-from-markdown@2.1.0",
+        "vitest@5.0.5"
+      ],
+      "version": "0.0.7"
+    },
+    {
+      "name": "Package: Codec",
+      "canonical": "@art-md/codec-tests",
+      "owner": "Project: Art MD",
+      "repository": "noodlestan/art-md",
+      "license": "MIT",
+      "keywords": ["art", "markdown", "testing"],
+      "dependencies": ["@art-md/codec@0.0.5"],
+      "peerDependencies": [],
+      "devDependencies": ["tsx@4.23.15"],
+      "version": "0.0.2"
+    },
+    {
+      "name": "Package: Spec",
+      "canonical": "@art-md/spec",
+      "owner": "Project: Art MD",
+      "repository": "noodlestan/art-md",
+      "license": "MIT",
+      "keywords": [
+        "specification",
+        "language-spec",
+        "art",
+        "markdown",
+        "ast",
+        "structured-data",
+        "agent-instructions"
+      ],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.0.1"
+    },
+    {
+      "name": "Package: Codec Tests",
+      "canonical": "@art-md/codec-tests",
+      "owner": "Project: Art MD",
+      "repository": "noodlestan/art-md",
+      "license": "MIT",
+      "keywords": ["art", "markdown", "testing"],
+      "dependencies": ["@art-md/codec@0.0.5"],
+      "peerDependencies": [],
+      "devDependencies": ["tsx@4.23.15"],
+      "version": "0.0.2"
+    },
+    {
+      "name": "Package: Bin",
+      "canonical": "@art-md/bin",
+      "owner": "Project: Art MD",
+      "repository": "noodlestan/art-md",
+      "license": "MIT",
+      "keywords": ["cli", "art", "markdown", "ast", "structured-data", "agent-instructions"],
+      "dependencies": ["@art-md/codec@0.0.5", "@art-md/primitives@0.0.7", "commander@12.0.0"],
+      "peerDependencies": [],
+      "devDependencies": ["vitest@5.0.5"]
+    },
+    {
+      "name": "Package: Art Workspace Cli",
+      "canonical": "@art-works/workspace-cli",
+      "owner": "Project: Art Works",
+      "repository": "noodlestan/art-works",
+      "license": "MIT",
+      "keywords": [
+        "cli",
+        "workspaces",
+        "tooling",
+        "art",
+        "agent-workflows",
+        "multi-repository",
+        "git"
+      ],
+      "dependencies": [
+        "@art-lib/config@0.0.1",
+        "@art-lib/fs-records@0.0.3",
+        "@art-lib/logger@0.0.1",
+        "@art-js/records@0.1.0",
+        "@art-md/codec@0.0.3",
+        "commander@12.0.0",
+        "esbuild@0.28.2",
+        "simple-git@4.0.2"
+      ],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.3.1"
+    },
+    {
+      "name": "Package: Solid Primitives",
+      "canonical": "@no-comply/solid-primitives",
+      "owner": "Project: No Comply",
+      "repository": "noodlestan/no-comply",
+      "license": "MIT",
+      "keywords": [
+        "library",
+        "primitives",
+        "types",
+        "solidjs",
+        "ui",
+        "components",
+        "component-library"
+      ],
+      "dependencies": [],
+      "peerDependencies": ["solid-js@^1.9.17"],
+      "devDependencies": [
+        "@no-comply/meta-extract@0.0.11",
+        "@purrception/source-fs@0.1.0",
+        "tsx@4.23.15",
+        "vite-plugin-solid@2.11.14",
+        "vite-plugin-solid-svg@0.8.1"
+      ],
+      "version": "0.0.12"
+    },
+    {
+      "name": "Package: Solid Accessibility",
+      "canonical": "@no-comply/solid-accessibility",
+      "owner": "Project: No Comply",
+      "repository": "noodlestan/no-comply",
+      "license": "MIT",
+      "keywords": [
+        "library",
+        "accessibility",
+        "primitives",
+        "solidjs",
+        "ui",
+        "components",
+        "component-library"
+      ],
+      "dependencies": ["@no-comply/solid-primitives@*"],
+      "peerDependencies": ["solid-js@^1.9.17"],
+      "devDependencies": [
+        "@no-comply/meta-extract@0.0.11",
+        "@purrception/source-fs@0.1.0",
+        "tsx@4.23.15",
+        "vite-plugin-solid@2.11.14",
+        "vite-plugin-solid-svg@0.8.1"
+      ],
+      "version": "0.0.11"
+    },
+    {
+      "name": "Package: Solid Contexts",
+      "canonical": "@no-comply/solid-contexts",
+      "owner": "Project: No Comply",
+      "repository": "noodlestan/no-comply",
+      "license": "MIT",
+      "keywords": [
+        "library",
+        "contexts",
+        "services",
+        "solidjs",
+        "ui",
+        "components",
+        "component-library"
+      ],
+      "dependencies": [
+        "@no-comply/solid-accessibility@*",
+        "@no-comply/solid-primitives@*",
+        "@solid-primitives/map@0.7.3",
+        "@solid-primitives/refs@1.1.3",
+        "@solid-primitives/set@0.7.3",
+        "solid-services@4.3.2",
+        "ts-deepmerge@8.0.0"
+      ],
+      "peerDependencies": [
+        "html-parse-string@^0.0.9",
+        "i18next@^24.2.3",
+        "lucide-solid@^1.61.0",
+        "solid-js@^1.9.17"
+      ],
+      "devDependencies": [
+        "@no-comply/meta-extract@0.0.11",
+        "@purrception/source-fs@0.1.0",
+        "tsx@4.23.15",
+        "vite-plugin-solid@2.11.14",
+        "vite-plugin-solid-svg@0.8.1"
+      ],
+      "version": "0.0.11"
+    },
+    {
+      "name": "Package: Solid Composables",
+      "canonical": "@no-comply/solid-composables",
+      "owner": "Project: No Comply",
+      "repository": "noodlestan/no-comply",
+      "license": "MIT",
+      "keywords": ["library", "composables", "solidjs", "ui", "components", "component-library"],
+      "dependencies": [
+        "@no-comply/solid-accessibility@*",
+        "@no-comply/solid-contexts@*",
+        "@no-comply/solid-primitives@*",
+        "@solid-primitives/resize-observer@2.1.5",
+        "@solid-primitives/set@0.7.3"
+      ],
+      "peerDependencies": ["lucide-solid@^1.6.1", "solid-js@^1.9.17"],
+      "devDependencies": [
+        "@no-comply/meta-extract@0.0.11",
+        "@purrception/source-fs@0.1.0",
+        "sass-embedded@1.104.0",
+        "tsx@4.23.15",
+        "vite-plugin-solid@2.11.14",
+        "vite-plugin-solid-svg@0.8.1"
+      ],
+      "version": "0.0.11"
+    },
+    {
+      "name": "Package: Standard UI",
+      "canonical": "@no-comply/standard-ui",
+      "owner": "Project: No Comply",
+      "repository": "noodlestan/no-comply",
+      "license": "MIT",
+      "keywords": ["library", "theming", "solidjs", "ui", "components", "component-library"],
+      "dependencies": [
+        "@no-comply/solid-contexts@*",
+        "@no-comply/solid-accessibility@*",
+        "@no-comply/solid-primitives@*",
+        "@no-comply/solid-composables@*"
+      ],
+      "peerDependencies": ["lucide-solid@^1.61.0", "solid-js@^1.9.17"],
+      "devDependencies": [
+        "@no-comply/meta-extract@0.0.11",
+        "@purrception/source-fs@0.1.0",
+        "sass@1.101.0",
+        "tsx@4.23.15",
+        "vite-plugin-solid@2.11.14",
+        "vite-plugin-solid-svg@0.8.1"
+      ],
+      "version": "0.0.11"
+    },
+    {
+      "name": "Package: Solid Dev Tools",
+      "canonical": "@no-comply/solid-dev-tools",
+      "owner": "Project: No Comply",
+      "repository": "noodlestan/no-comply",
+      "license": "MIT",
+      "keywords": [
+        "library",
+        "dev-tools",
+        "debugging",
+        "solidjs",
+        "ui",
+        "components",
+        "component-library"
+      ],
+      "dependencies": [
+        "@no-comply/solid-contexts@*",
+        "@no-comply/solid-accessibility@*",
+        "@no-comply/solid-primitives@*",
+        "@no-comply/solid-composables@*",
+        "@no-comply/standard-ui@*"
+      ],
+      "peerDependencies": ["lucide-solid@^1.61.0", "solid-js@^1.9.17"],
+      "devDependencies": ["vite-plugin-solid@2.11.14", "vite-plugin-solid-svg@0.8.1"],
+      "version": "0.0.11"
+    },
+    {
+      "name": "Package: Meta",
+      "canonical": "@no-comply/meta",
+      "owner": "Project: No Comply",
+      "repository": "noodlestan/no-comply",
+      "license": "MIT",
+      "keywords": [
+        "library",
+        "metadata",
+        "services",
+        "purrception",
+        "solidjs",
+        "ui",
+        "components",
+        "component-library"
+      ],
+      "dependencies": ["@purrception/lang-ts@0.1.0", "@purrception/primitives@0.1.0"],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Package: Commons Indexer",
+      "canonical": "@noodle-commons/indexer",
+      "owner": "Project: Noodlestan Commons",
+      "repository": "noodlestan/commons",
+      "license": "MIT",
+      "keywords": ["commons", "registry", "indexer", "cli", "tooling"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Package: Commons Peer",
+      "canonical": "@noodle-commons/peer",
+      "owner": "Project: Noodlestan Commons",
+      "repository": "noodlestan/commons",
+      "license": "MIT",
+      "keywords": ["commons", "registry", "peer", "cli", "tooling"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Package: TypeScript Conventions",
+      "canonical": "@noodlestan/conventions-typescript",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["typescript", "conventions", "style-guide"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.1.0"
+    },
+    {
+      "name": "Package: JSX Conventions",
+      "canonical": "@noodlestan/conventions-jsx",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["jsx", "typescript", "conventions", "style-guide"],
+      "dependencies": ["@noodlestan/conventions-typescript@*"],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.0.1"
+    },
+    {
+      "name": "Package: SolidJS Conventions",
+      "canonical": "@noodlestan/conventions-solidjs",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["solidjs", "typescript", "conventions", "style-guide"],
+      "dependencies": ["@noodlestan/conventions-jsx@*"],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.0.1"
+    },
+    {
+      "name": "Package: SCSS Conventions",
+      "canonical": "@noodlestan/conventions-scss",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["scss", "conventions", "style-guide"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.0.1"
+    },
+    {
+      "name": "Package: Commits Conventions",
+      "canonical": "@noodlestan/conventions-commits",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["commits", "conventions", "style-guide"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.0.1"
+    },
+    {
+      "name": "Package: Unit Tests Conventions",
+      "canonical": "@noodlestan/conventions-unit-tests",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["unit-tests", "conventions", "style-guide"],
+      "dependencies": ["@noodlestan/conventions-typescript@*"],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.1.0"
+    },
+    {
+      "name": "Package: Noodlestan Astro Components",
+      "canonical": "@noodlestan/astro-components",
+      "owner": "Project: Noodlestan Web",
+      "repository": "noodlestan/noodlestan-web",
+      "license": "MIT",
+      "keywords": ["astro", "components", "noodlestan"],
+      "dependencies": [],
+      "peerDependencies": ["astro@^7.4.2"],
+      "devDependencies": ["@noodlestan/prettier-config-astro@0.1.1", "prettier-plugin-astro@1.1.0"],
+      "version": "0.1.2"
+    },
+    {
+      "name": "Package: ESBuild CLI",
+      "canonical": "@noodlestan/esbuild",
+      "owner": "Project: Noodlestan Workspace Tooling",
+      "repository": "noodlestan/workspace-tooling",
+      "license": "MIT",
+      "keywords": ["cli", "esbuild", "build", "tooling", "configs"],
+      "dependencies": ["esbuild@0.28.2", "esbuild-plugin-file-path-extensions@2.1.4"],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.1.1"
+    },
+    {
+      "name": "Package: ESLint Config",
+      "canonical": "@noodlestan/eslint-config",
+      "owner": "Project: Noodlestan Workspace Tooling",
+      "repository": "noodlestan/workspace-tooling",
+      "license": "MIT",
+      "keywords": ["eslint", "linting", "tooling", "configs"],
+      "dependencies": [
+        "@typescript-eslint/eslint-plugin@8.11.0",
+        "eslint-config-prettier@10.1.8",
+        "eslint-config-standard@17.1.0",
+        "eslint-plugin-import@2.32.0",
+        "eslint-plugin-jsx-a11y@6.10.2",
+        "eslint-plugin-mdx@3.8.1",
+        "eslint-plugin-prettier@5.5.6",
+        "eslint-plugin-solid@0.14.5"
+      ],
+      "peerDependencies": ["eslint@^8.57.1", "prettier@^3.9.10", "typescript@^5.9.3"],
+      "devDependencies": [
+        "@types/eslint@9.6.1",
+        "@types/node@24.13.0",
+        "@typescript-eslint/parser@8.61.0",
+        "eslint@8.57.1",
+        "solid-js@1.9.17"
+      ],
+      "version": "0.0.9"
+    },
+    {
+      "name": "Package: Prettier Config",
+      "canonical": "@noodlestan/prettier-config",
+      "owner": "Project: Noodlestan Workspace Tooling",
+      "repository": "noodlestan/workspace-tooling",
+      "license": "MIT",
+      "keywords": ["prettier", "formatting", "tooling", "configs"],
+      "dependencies": [],
+      "peerDependencies": ["prettier@^3.9.10"],
+      "devDependencies": [],
+      "version": "0.1.1"
+    },
+    {
+      "name": "Package: TS Config",
+      "canonical": "@noodlestan/tsconfig",
+      "owner": "Project: Noodlestan Workspace Tooling",
+      "repository": "noodlestan/workspace-tooling",
+      "license": "MIT",
+      "keywords": ["typescript", "tooling", "configs"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.2.1"
+    },
+    {
+      "name": "Package: Purrfiles Entities",
+      "canonical": "@noodlestan/purrfiles-entities",
+      "owner": "Project: Purrfiles",
+      "repository": "noodlestan/purrfiles",
+      "license": "MIT",
+      "keywords": ["library", "metadata", "purrception", "entities", "typescript"],
+      "dependencies": ["@purrception/lang-ts@0.1.1", "@purrception/primitives@0.1.0"],
+      "peerDependencies": [],
+      "devDependencies": ["vitest@5.0.5"],
+      "version": "0.0.1"
+    },
+    {
+      "name": "Package: Purrfiles Extract",
+      "canonical": "@noodlestan/purrfiles-extract",
+      "owner": "Project: Purrfiles",
+      "repository": "noodlestan/purrfiles",
+      "license": "MIT",
+      "keywords": ["cli", "metadata", "extraction", "purrception", "entities", "typescript"],
+      "dependencies": [
+        "@noodlestan/purrfiles-entities@0.0.1",
+        "@purrception/lang-ts-extract@0.1.1",
+        "@purrception/primitives@0.1.0",
+        "@purrception/source-fs@0.1.1"
+      ],
+      "peerDependencies": [],
+      "devDependencies": ["vitest@5.0.5"],
+      "version": "0.0.1"
+    }
+  ]
+}

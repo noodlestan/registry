@@ -2,7 +2,7 @@
 
 **Purpose:** Explain how `packages.json` identifies packages, locates them in their repository, and what consumers read from it.
 
-**Publication:** Planned.
+**Publication:** Manual.
 
 **Endpoint:** `data/packages.json`
 
@@ -28,15 +28,16 @@ A Registry package view replaces the drifting hand-maintained inventory with a d
 
 The inventory is a hand-maintained document listing every project checkout and its packages, with local version, npm version, lifecycle status, and documentation files. It drifts: versions and status are snapshots.
 
-## Target State
+## Published View
 
-A plan exists to derive the view from records and package manifests, and expose it as an endpoint:
+The published view is a manually authored snapshot built from Registry project resources and the temporary inventory inputs:
 
-- **Source:** records (`$PROJECT/_records/project.art` resources) plus package manifests.
-- **Published view:** `$REGISTRY/data/packages.json` (planned) — see `$REGISTRY/knowledge/design/endpoints.md`.
+- **Membership and identity:** resources in `data/projects.json`.
+- **Manifest values:** matching entries in the Registry inventory inputs.
+- **Endpoint:** `$REGISTRY/data/packages.json` — see `$REGISTRY/knowledge/design/endpoints.md`.
 
 ```text
-package manifest + project record  ->  data/packages.json  ->  consumers
+project resources + inventory inputs  ->  data/packages.json  ->  consumers
 ```
 
 ## View Shape

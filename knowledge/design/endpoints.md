@@ -11,7 +11,7 @@ Base: `https://raw.githubusercontent.com/noodlestan/registry/main/`
 | Namespaces view      | `data/namespaces.json`      | manual  | [namespaces](./endpoints/namespaces.md)           |
 | Repositories view    | `data/repositories.json`    | manual  | [repositories](./endpoints/repositories.md)       |
 | Projects view        | `data/projects.json`        | manual  | [projects](./endpoints/projects.md)               |
-| Packages view        | `data/packages.json`        | planned | [packages](./endpoints/packages.md)               |
+| Packages view        | `data/packages.json`        | manual  | [packages](./endpoints/packages.md)               |
 | Dependency Sets view | `data/dependency-sets.json` | planned | [dependency sets](./endpoints/dependency-sets.md) |
 | Endpoint index       | `data/endpoints.json`       | manual  | [index](./endpoints/index.md)                     |
 
