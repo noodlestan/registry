@@ -26,19 +26,15 @@
     },
     {
       "name": "Package: Records",
-      "canonical": "@art-js/test-records",
+      "canonical": "@art-js/records",
       "owner": "Project: Art JS",
       "repository": "noodlestan/art-js",
       "license": "MIT",
-      "keywords": ["cli", "records", "testing", "art", "markdown", "ast"],
-      "dependencies": [
-        "@art-js/records@*",
-        "@art-lib/fs-records@0.0.3",
-        "@art-md/codec@0.0.5",
-        "@art-md/primitives@0.0.7"
-      ],
+      "keywords": ["library", "records", "art", "markdown", "ast"],
+      "dependencies": ["@art-md/constructs@0.0.7", "@art-md/primitives@0.0.7"],
       "peerDependencies": [],
-      "devDependencies": ["vitest@5.0.5"]
+      "devDependencies": ["@art-md/codec@0.0.5", "vitest@5.0.5"],
+      "version": "0.2.0"
     },
     {
       "name": "Package: Validator",

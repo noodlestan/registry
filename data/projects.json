@@ -54,8 +54,8 @@
         },
         {
           "name": "Package: Records",
-          "canonical": "@art-js/test-records",
-          "path": "tests/records",
+          "canonical": "@art-js/records",
+          "path": "libs/records",
           "private": false
         },
         {
