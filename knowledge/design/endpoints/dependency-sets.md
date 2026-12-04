@@ -2,7 +2,7 @@
 
 **Purpose:** Explain how `dependency-sets.json` identifies sets, how they are named and composed, and what consumers read from it.
 
-**Publication:** Planned.
+**Publication:** Manual.
 
 **Endpoint:** `data/dependency-sets.json`
 
@@ -27,33 +27,19 @@ Sets live in one place instead of being duplicated in every repository: validato
 
 ## Current State
 
-Dependency sets are currently spread across repositories as `Package Dependency Set` declarations, each repo declaring its own copies under `$PROJECT/_records/dependencies/`.
+Canonical dependency sets are maintained as Registry records under `$REGISTRY/_records/dependency-sets/`. Repository and package records reference sets by name.
+
+## Published View
+
+The manually authored endpoint projects the canonical records into a schema-backed JSON view:
+
+- **Source records:** `$REGISTRY/_records/dependency-sets/*.art`.
+- **Published view:** `$REGISTRY/data/dependency-sets.json` — see `$REGISTRY/knowledge/design/endpoints.md`.
+
+The records are authored by humans; the published view is a manual snapshot of those records.
 
 ```text
-$PROJECT/_records/dependencies/{file}.art
-
-## Package Dependency Set: Root Tools
-
-**Dependencies:**
-
-- Package Dependency: Lefthook
-- Package Dependency: Rollup
-- Package Dependency: Turbo
-```
-
-Consequences: the same set name is declared many times, drift is only detectable by comparison, and consumers must scan repositories.
-
-## Target State
-
-A plan exists to centralise the declarations and expose them as an endpoint:
-
-- **Source records:** `$REGISTRY/_records/dependency-sets/*.art` (planned).
-- **Published view:** `$REGISTRY/data/dependency-sets.json` (planned) — see `$REGISTRY/knowledge/design/endpoints.md`.
-
-The records are authored by humans; the initial set is written by hand during migration, with no generating tooling.
-
-```text
-planned
+manual
 dependency set (record)  ->  registry records  ->  data/dependency-sets.json  ->  consumers
 ```
 

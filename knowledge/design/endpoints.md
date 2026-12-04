@@ -6,14 +6,14 @@
 
 Base: `https://raw.githubusercontent.com/noodlestan/registry/main/`
 
-| Resource             | Path                        | Status  | Spec                                              |
-| -------------------- | --------------------------- | ------- | ------------------------------------------------- |
-| Namespaces view      | `data/namespaces.json`      | manual  | [namespaces](./endpoints/namespaces.md)           |
-| Repositories view    | `data/repositories.json`    | manual  | [repositories](./endpoints/repositories.md)       |
-| Projects view        | `data/projects.json`        | manual  | [projects](./endpoints/projects.md)               |
-| Packages view        | `data/packages.json`        | manual  | [packages](./endpoints/packages.md)               |
-| Dependency Sets view | `data/dependency-sets.json` | planned | [dependency sets](./endpoints/dependency-sets.md) |
-| Endpoint index       | `data/endpoints.json`       | manual  | [index](./endpoints/index.md)                     |
+| Resource             | Path                        | Status | Spec                                              |
+| -------------------- | --------------------------- | ------ | ------------------------------------------------- |
+| Namespaces view      | `data/namespaces.json`      | manual | [namespaces](./endpoints/namespaces.md)           |
+| Repositories view    | `data/repositories.json`    | manual | [repositories](./endpoints/repositories.md)       |
+| Projects view        | `data/projects.json`        | manual | [projects](./endpoints/projects.md)               |
+| Packages view        | `data/packages.json`        | manual | [packages](./endpoints/packages.md)               |
+| Dependency Sets view | `data/dependency-sets.json` | manual | [dependency sets](./endpoints/dependency-sets.md) |
+| Endpoint index       | `data/endpoints.json`       | manual | [index](./endpoints/index.md)                     |
 
 The paths are the contract: `data/` for views, `schema/v1/` for versioned schemas. They move only with a deliberate version or location decision.
 

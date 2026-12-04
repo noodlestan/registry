@@ -24,6 +24,12 @@
       "description": "Public packages and their manifest metadata.",
       "url": "./packages.json",
       "schema": "https://raw.githubusercontent.com/noodlestan/registry/main/schema/v1/packages.schema.json"
+    },
+    {
+      "name": "Dependency Sets",
+      "description": "Canonical dependency sets and their pinned dependencies.",
+      "url": "./dependency-sets.json",
+      "schema": "https://raw.githubusercontent.com/noodlestan/registry/main/schema/v1/dependency-sets.schema.json"
     }
   ]
 }

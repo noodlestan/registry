@@ -1,0 +1,166 @@
+{
+  "schema": "noodlestan.registry.dependency-sets/1",
+  "snapshot": "2026-12-04",
+  "dependency-sets": [
+    {
+      "name": "Dependency Set: Astro App",
+      "purpose": "Shared Astro dependencies for application packages.",
+      "description": "Astro as an application dependency, with the shared Astro formatting tools used by Astro applications.",
+      "target": "package",
+      "packageManager": "npm",
+      "dependencies": ["astro@7.4.2"],
+      "peerDependencies": [],
+      "devDependencies": ["@noodlestan/prettier-config-astro@0.1.1", "prettier-plugin-astro@1.1.0"]
+    },
+    {
+      "name": "Dependency Set: Astro Lib",
+      "purpose": "Shared Astro dependencies for library packages.",
+      "description": "Astro as a peer dependency, with the shared Astro formatting tools used by Astro libraries.",
+      "target": "package",
+      "packageManager": "npm",
+      "dependencies": [],
+      "peerDependencies": ["astro@7.4.2"],
+      "devDependencies": ["@noodlestan/prettier-config-astro@0.1.1", "prettier-plugin-astro@1.1.0"]
+    },
+    {
+      "name": "Dependency Set: Commander CLI",
+      "purpose": "Shared command-line argument parsing for CLI packages.",
+      "description": "Commander as a runtime dependency for CLIs that expose command-line interfaces.",
+      "target": "package",
+      "packageManager": "npm",
+      "dependencies": ["commander@12.0.0"],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Dependency Set: CLI Development",
+      "purpose": "Shared development tooling for CLI packages.",
+      "description": "The Noodlestan esbuild wrapper used to build CLI packages.",
+      "target": "package",
+      "packageManager": "npm",
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": ["@noodlestan/esbuild@0.1.1"]
+    },
+    {
+      "name": "Dependency Set: Lucide Solid",
+      "purpose": "Shared Lucide icons for SolidJS packages.",
+      "description": "Lucide Solid as a peer dependency for packages that provide or consume SolidJS UI components.",
+      "target": "package",
+      "packageManager": "npm",
+      "dependencies": [],
+      "peerDependencies": ["lucide-solid@1.61.0"],
+      "devDependencies": []
+    },
+    {
+      "name": "Dependency Set: Noodlestan CLI",
+      "purpose": "Shared Art Lib packages for Noodlestan command-line tooling.",
+      "description": "Art Lib configuration and logging packages used by the Noodlestan workspace CLI.",
+      "target": "package",
+      "packageManager": "npm",
+      "dependencies": ["@art-lib/config@0.0.2", "@art-lib/logger@0.0.1"],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Dependency Set: Purrception Extraction",
+      "purpose": "Shared Purrception packages for extracting and representing source metadata.",
+      "description": "Purrception TypeScript extraction, filesystem extraction, AST, and entity primitives. Filesystem extraction is always a development dependency.",
+      "target": "package",
+      "packageManager": "npm",
+      "dependencies": [
+        "@purrception/lang-ts-extract@0.1.1",
+        "@purrception/primitives@0.1.0",
+        "@purrception/lang-ts@0.1.1"
+      ],
+      "peerDependencies": [],
+      "devDependencies": ["@purrception/source-fs@0.1.1"]
+    },
+    {
+      "name": "Dependency Set: Purrtrait Presentation",
+      "purpose": "Shared Purrtrait packages for presenting source and documentation.",
+      "description": "Purrtrait components, code and JSDoc renderers, TypeScript support, SolidJS renderers, and editable TSX views.",
+      "target": "package",
+      "packageManager": "npm",
+      "dependencies": [
+        "@purrtrait/astro-components@0.0.1",
+        "@purrtrait/client-tsx@0.0.11",
+        "@purrtrait/code-renderer@0.0.11",
+        "@purrtrait/jsdoc-renderer@0.0.2",
+        "@purrtrait/lang-ts@0.0.12",
+        "@purrtrait/solid-code@0.0.13",
+        "@purrtrait/view-tsx@0.0.11"
+      ],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Dependency Set: Root Lint",
+      "purpose": "Shared formatting configuration for repository roots.",
+      "description": "Prettier and the Noodlestan Prettier configuration used by repository root manifests.",
+      "target": "repo",
+      "packageManager": "npm",
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": ["prettier@3.9.10", "@noodlestan/prettier-config@0.1.1"]
+    },
+    {
+      "name": "Dependency Set: Root Tools",
+      "purpose": "Shared repository-root tooling.",
+      "description": "Pinned Git hooks and task orchestration used by repository root manifests.",
+      "target": "repo",
+      "packageManager": "npm",
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": ["lefthook@2.2.2", "turbo@2.11.10"]
+    },
+    {
+      "name": "Dependency Set: Root TS",
+      "purpose": "Shared TypeScript development tooling for repository roots.",
+      "description": "TypeScript, Node types, linting, compiler configuration, and Noodlestan TypeScript conventions for repository root manifests.",
+      "target": "repo",
+      "packageManager": "npm",
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": [
+        "typescript@5.9.3",
+        "eslint@8.57.1",
+        "@noodlestan/eslint-config@0.0.9",
+        "@noodlestan/tsconfig@0.2.1",
+        "@noodlestan/conventions-typescript@0.1.0",
+        "@noodlestan/conventions-unit-tests@0.1.0",
+        "@types/node@24.13.0"
+      ]
+    },
+    {
+      "name": "Dependency Set: Root Vite",
+      "purpose": "Shared Vite build and test tooling for repository roots.",
+      "description": "Vite, Vitest, and Vitest coverage tooling used by repository root manifests.",
+      "target": "repo",
+      "packageManager": "npm",
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": ["vite@8.3.5", "vitest@5.0.5", "@vitest/coverage-v8@5.0.5"]
+    },
+    {
+      "name": "Dependency Set: SolidJS App",
+      "purpose": "Shared SolidJS dependencies for application packages.",
+      "description": "SolidJS as an application dependency, with the Vite Solid plugins used to build SolidJS applications.",
+      "target": "package",
+      "packageManager": "npm",
+      "dependencies": ["solid-js@1.9.17"],
+      "peerDependencies": [],
+      "devDependencies": ["vite-plugin-solid@2.11.14", "vite-plugin-solid-svg@0.8.1"]
+    },
+    {
+      "name": "Dependency Set: SolidJS Lib",
+      "purpose": "Shared SolidJS dependencies for library packages.",
+      "description": "SolidJS as a peer dependency, with the Vite Solid plugins used to build SolidJS libraries.",
+      "target": "package",
+      "packageManager": "npm",
+      "dependencies": [],
+      "peerDependencies": ["solid-js@1.9.17"],
+      "devDependencies": ["vite-plugin-solid@2.11.14", "vite-plugin-solid-svg@0.8.1"]
+    }
+  ]
+}
