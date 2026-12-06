@@ -30,17 +30,9 @@
 
 **PackageFile:** package.json
 
-**Dependencies:**
+**Dependency Set:**
 
-- Runtime:
-  - None
-- Dev:
-  - `@noodlestan/prettier-config`
-  - `prettier`
-  - `lefthook`
-
-**Scripts:**
-
-- Package Script Set: Root Lifecycle
+- Dependency Set: Root Tools
+- Dependency Set: Root Lint
 
 **License:** License: Noodlestan 2026 MIT
