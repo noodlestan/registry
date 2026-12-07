@@ -64,7 +64,7 @@
 
 **Structure:** `$REGISTRY/domain/structures/dependency-set.art`
 
-**Hosted in:** `$REGISTRY/_records/dependency-sets/*.art` _(planned)_
+**Hosted in:** `$REGISTRY/_records/dependency-sets/*.art`
 
 | Field              | Description                | Example                                             |
 | ------------------ | -------------------------- | --------------------------------------------------- |

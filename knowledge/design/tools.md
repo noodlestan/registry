@@ -12,10 +12,9 @@ See [design/workflows.md](workflows.md).
 
 **Responsibilities:**
 
-- The source of truth for the list of "managed repositories" (its config).
-- The single writer of `data/*.json`.
-- Updates the registry data endpoints on pushes to managed repositories, by regenerating the views from current snapshot and incremental updates.
-- Updates the registry data endpoints on schedule by re-reading all sources and regenerating the views.
+- The source of truth for managed-repository membership is `$REGISTRY/config/managed-repositories.json`, a reviewed allowlist of canonical slugs.
+- The single writer of the five view payloads: namespaces, repositories, projects, packages, and dependency sets. The endpoint index and versioned schemas remain reviewed Registry inputs.
+- Rebuilds all views on manual refresh, a managed-repository push, and scheduled backstop; refresh is deterministic and all-or-nothing.
 
 **Triggers:**
 
@@ -33,15 +32,14 @@ See [design/workflows.md](workflows.md).
 
 **Responsibilities:**
 
-- Validates monorepo root and package manifests vs policy.
-- Autofixes monorepo and package manifests vs policy and vs records when fields are absent.
+- Validates monorepo root and package manifests against policy and records.
+- The v1 `check` command is read-only; it does not edit manifests, records, or generated files.
 - Validates monorepo root vs root records, and package manifest vs package records.
-- Identifies cross repo dependencies and reflects them in the root manifest.
-- Identifies recuprocal cross repo artDependencies (planning/execution) and reflects them in the root manifest.
-- Validates monorepo and package manifest dependencies against dependency sets (dependency sets are only recorded in records, never in manifests), example: `Dependency Set: Root` (available in registry).
-- Validates package manifest dependencies against `Dependency Set: Root` (available in registry).
+- Validates declared cross-repository dependencies and `artDependencies`; it does not infer or generate relationships.
+- Validates repository and package manifests against the dependency sets named by their records, following the Ops pinning rules. Dependency-set names belong in records, not manifests.
+- Reads the Packages, Repositories, and Dependency Sets Registry views as needed for validation.
 
-**Triggers:** pre-commit in source repository.
+**Triggers:** manual check or adopted pre-commit check in a source repository.
 
 **Hosted in:** `$COMMONS/cli/peer`.
 

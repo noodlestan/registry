@@ -8,12 +8,12 @@
 
 The same facts appear in more than one place by design (see [adr/registry.md](../adr/registry.md), "accept duplication"):
 
-| Fact                        | Manifest                  | Record                          | Kept in sync by                                   |
-| --------------------------- | ------------------------- | ------------------------------- | ------------------------------------------------- |
-| `name` (canonical identity) | `name` field              | `canonicalName` / resource name | Commons Registry Peer validates; human on change  |
-| `version`                   | `version` field           | `Package Dependency` records    | Commons Registry Peer enforces canonical versions |
-| `canonical` (slug, scope)   | `repository`/scope in use | `Canonical` field               | validation at commit; Indexer reports mismatches  |
-| `purpose`, `description`    | `description`             | `Purpose` / `Description`       | human; Indexer projects the record side           |
+| Fact                        | Manifest                  | Record                          | Kept in sync by                                  |
+| --------------------------- | ------------------------- | ------------------------------- | ------------------------------------------------ |
+| `name` (canonical identity) | `name` field              | `canonicalName` / resource name | Commons Registry Peer validates; human on change |
+| Dependency pin              | dependency field          | `Dependency Set` records        | Commons Registry Peer validates the declared set |
+| `canonical` (slug, scope)   | `repository`/scope in use | `Canonical` field               | validation at commit; Indexer reports mismatches |
+| `purpose`, `description`    | `description`             | `Purpose` / `Description`       | human; Indexer projects the record side          |
 
 Rule: Package manifests is the authority on identity and registry core data. Records augment this data with metadata and become the source of truth for consumers that can tolerate eventual consistency.
 
@@ -50,7 +50,7 @@ See [design/records.md](records.md)
 
 **Updated by:**
 
-- Commons Registry Peer (validates and updates)
+- Humans (maintain records); Commons Registry Peer validates them.
 
 ### Namespace records
 
@@ -70,17 +70,18 @@ See [design/records.md](records.md)
 
 **Updated by:**
 
-- Commons Registry Peer (validates and updates)
+- Humans (maintain records); Commons Registry Peer validates them.
 
 ### Dependency Set records
 
-**Migration:** There are currently ~70 instances of `Package Dependency Set`, co-located with repos and packages. Migration will move them to the registry repository, simplifying their `kind` to `Dependency Set` and make them available to the Registry Commons Peer via a registry endpoint. In the same commit, the per-repo and per-package `_records/dependencies/` files are deleted and the owning repository and package records gain a `Dependency Set:` field listing the sets they must satisfy.
+**Current arrangement:** Canonical `Dependency Set` records are maintained in Registry and exposed through the Dependency Sets endpoint. Repository and package records name the sets their manifests must satisfy; legacy co-located dependency records were removed by the completed consolidation.
 
 **Hosted in:** `$REGISTRY/_records/dependency-sets/*.art`
 
 **Read by:**
 
-- Commons Registry Indexer (planned dependency views).
+- Commons Registry Indexer (dependency-sets view).
+- Commons Registry Peer (set validation).
 
 **Updated by:**
 
@@ -97,7 +98,7 @@ See [design/records.md](records.md)
 
 **Updated by:**
 
-- Commons Registry Peer.
+- Humans; Commons Registry Peer validates the declared fields.
 
 ### Package manifests
 
@@ -108,7 +109,7 @@ See [design/records.md](records.md)
 
 **Updated by:**
 
-- Commons Registry Peer.
+- Humans; Commons Registry Peer validates the declared fields.
 
 ## Eventually Read
 
