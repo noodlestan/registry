@@ -1,6 +1,6 @@
 {
   "name": "noodlestan/registry",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Noodlestan registry views (namespaces, repositories, projects) published as raw JSON endpoints.",
   "keywords": [
     "registry",
