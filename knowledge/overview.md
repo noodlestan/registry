@@ -6,8 +6,8 @@
 
 - **Record** — a structured `.art` file describing one resource; its fields are defined by a Structure. See [design/records.md](design/records.md).
 - **Structure** — the field schema of a record kind. See `$DOMAINS/packages/structures/package.art` (and siblings).
-- **Manifest** — a `package.json`, at root or package level. See [design/manifests.md](design/manifests.md).
-- **`artDependencies`** — the manifest field declaring planning/implementation relationships. See [design/manifests.md](design/manifests.md).
+- **Manifest** — a `package.json`, at root or package level. See `$OPS/knowledge/design/npm-manifests.md`.
+- **`artDependencies`** — the manifest field declaring planning/implementation relationships. See `$OPS/knowledge/design/npm-manifests.md`.
 - **Canonical** — the natural machine identity of an entity (slug, scope, npm name). See [adr/schema.md](adr/schema.md).
 - **View** — a published JSON projection of records. See [design/schema.md](design/schema.md).
 - **Endpoint** — a raw GitHub URL serving a view or schema. See [design/endpoints.md](design/endpoints.md).

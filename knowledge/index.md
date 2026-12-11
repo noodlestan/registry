@@ -20,7 +20,7 @@
 
 **See Also:**
 
-- `$OPS/knowledge/design/manifests.md` — Exhaustive manifest field specification (hosted in Ops knowledge).
+- `$OPS/knowledge/design/npm-manifests.md` — Exhaustive npm manifest field specification and policy (hosted in Ops knowledge).
 - `$OPS/knowledge/design/dependency-sets.md` — Manifest validation against dependency sets: inputs, checks, responsibilities (hosted in Ops knowledge).
 
 ## Decision Records

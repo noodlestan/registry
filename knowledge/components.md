@@ -12,7 +12,7 @@ Inventory in its own endpoint: [endpoints.json](../data/endpoints.json).
 
 ## Manifest Design
 
-Root and package manifests are governed by [Project: Noodlestan Ops]($OPS/knowledge/design/manifests.md).
+Root and package manifests are governed by [Project: Noodlestan Ops]($OPS/knowledge/design/npm-manifests.md).
 
 ## CLIs
 

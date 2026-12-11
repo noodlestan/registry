@@ -60,7 +60,7 @@ Package
 
 - Membership is repository-scoped: a package is listed when its project record declares it as a resource.
 - Only public packages are published; private packages are filtered out.
-- Unscoped names (no `@scope/`, e.g. `apps-art-md-web`) are private app packages per `$OPS/knowledge/design/manifests.md`, and are therefore not listed.
+- Unscoped names (no `@scope/`, e.g. `apps-art-md-web`) are private app packages per `$OPS/knowledge/design/npm-manifests.md`, and are therefore not listed.
 - `version` is present only for published packages; absence means unpublished, not zero.
 - `repository` is the owning slug only; the package directory is taken from the package manifest (`repository.directory`).
 - Dependencies are reported in three separate lists, mirroring the manifest: `dependencies`, `peerDependencies`, `devDependencies`.

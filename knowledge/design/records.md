@@ -1,6 +1,6 @@
 # Design: Records
 
-**Purpose:** The records the registry and its tools read — one section per Structure, summarising the fields they use. Who reads or updates what lives in [design/data.md](data.md); field semantics of manifests live in `$OPS/knowledge/design/manifests.md`.
+**Purpose:** The records the registry and its tools read — one section per Structure, summarising the fields they use. Who reads or updates what lives in [design/data.md](data.md); field semantics of manifests live in `$OPS/knowledge/design/npm-manifests.md`.
 
 ## Project
 
