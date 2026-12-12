@@ -16,6 +16,6 @@
 - `eslint@8.57.1`
 - `@noodlestan/eslint-config@0.0.9`
 - `@noodlestan/tsconfig@0.2.1`
-- `@noodlestan/conventions-typescript@0.1.0`
-- `@noodlestan/conventions-unit-tests@0.1.0`
+- `@noodlestan/conventions-typescript@0.2.0`
+- `@noodlestan/conventions-typescript-testing@0.2.0`
 - `@types/node@24.13.0`
