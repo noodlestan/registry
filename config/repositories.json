@@ -20,6 +20,8 @@
     "git@github.com:noodlestan/purrpose.git",
     "git@github.com:noodlestan/purrtrait.git",
     "git@github.com:noodlestan/registry.git",
+    "git@github.com:noodlestan/stickfoo-metro.git",
+    "git@github.com:noodlestan/stickfoo-project.git",
     "git@github.com:noodlestan/workspace-tooling.git"
   ]
 }
