@@ -9,7 +9,7 @@
 | Manual run                        | Commons Registry Indexer | Regenerate views and publish                           | `data/*.json` refreshed                             |
 | Push to a managed repository      | Commons Registry Indexer | Refresh views from the pushed repo's committed records | Views refreshed without human memory                |
 | Scheduled backstop                | Commons Registry Indexer | Periodic full refresh                                  | Catches anything dispatch missed                    |
-| Registering a new repository      | human + workspace-cli    | Add the repository identity to Registry configuration  | Repository becomes managed                          |
+| Registering a new repository      | human                    | Reviewed edit to `$REGISTRY/config/repositories.json`. | Repository becomes managed                          |
 | Pre-commit in a source repository | Commons Registry Peer    | Read-only validation of source records and manifests   | Errors block; advisory relationship warnings do not |
 | Pre-commit in a monorepo          | Commons Registry Peer    | Validate dependencies and planning links               | Commit gated on consistency                         |
 | Commit in `registry`              | repository lint hook     | Format views, schemas, knowledge                       | Published files stay canonical                      |

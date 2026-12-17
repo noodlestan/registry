@@ -12,7 +12,8 @@ See [design/workflows.md](workflows.md).
 
 **Responsibilities:**
 
-- The source of truth for managed-repository membership is `$REGISTRY/config/managed-repositories.json`, a reviewed allowlist of canonical slugs.
+- The source of truth for managed-repository membership is `$REGISTRY/config/repositories.json`, a reviewed allowlist checked in as `{ "repositories": ["git@github.com:noodlestan/{repo}.git"] }`. Canonical slugs are derived from those SSH remotes (strip `git@github.com:` and the trailing `.git`).
+- Adding or removing a repository is a reviewed Registry `repositories.json` configuration change.
 - The single writer of the five view payloads: namespaces, repositories, projects, packages, and dependency sets. The endpoint index and versioned schemas remain reviewed Registry inputs.
 - Rebuilds all views on manual refresh, a managed-repository push, and scheduled backstop; refresh is deterministic and all-or-nothing.
 
