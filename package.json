@@ -36,7 +36,10 @@
     "lint": "prettier . -c",
     "lint:fix": "prettier . -c --write",
     "ci:root": "npm run lint",
-    "ci": "npm run ci:root"
+    "ci": "npm run ci:root",
+    "indexer:refresh": "commons-indexer-cli refresh",
+    "indexer:refresh:repository": "commons-indexer-cli refresh --repository",
+    "indexer:refresh:scheduled": "commons-indexer-cli refresh"
   },
   "devDependencies": {
     "@noodlestan/prettier-config": "0.1.1",

@@ -16,6 +16,9 @@ See [design/workflows.md](workflows.md).
 - Adding or removing a repository is a reviewed Registry `repositories.json` configuration change.
 - The single writer of the five view payloads: namespaces, repositories, projects, packages, and dependency sets. The endpoint index and versioned schemas remain reviewed Registry inputs.
 - Rebuilds all views on manual refresh, a managed-repository push, and scheduled backstop; refresh is deterministic and all-or-nothing.
+- Runs with the Registry checkout: the process working directory resolves the allowlist, schemas, dependency-set records, and `data/` outputs.
+- Invoked through the Registry npm scripts `indexer:refresh`, `indexer:refresh:repository -- <canonical>`, and `indexer:refresh:scheduled`.
+- Reads managed-repository records and manifests from GitHub remotes only, never from local checkouts.
 
 **Triggers:**
 
