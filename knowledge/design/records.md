@@ -20,6 +20,8 @@
 | `private`     |               | `true`                                                                                  |
 | `resources`   | Owned things  | `Package: Records`                                                                      |
 
+**Location:** Project records are planning-side. A repository root record (`_records/project.art`) exists when the repository root has a roadmap and/or backlog; a per-package record (`<package>/_records/project.art`) exists when the package has its own roadmap and/or backlog. There is no `planning` field; `repository` names the repository where the project is hosted.
+
 ## Repository
 
 **Structure:** `$DOMAINS/repositories/structures/repository.art`

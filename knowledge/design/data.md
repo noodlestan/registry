@@ -35,7 +35,7 @@ See [design/records.md](records.md)
 
 **Read by:**
 
-- Commons Registry Indexer (projects view).
+- Commons Registry Indexer (projects view). The Indexer derives the projects view from root and per-package project records on the planning side; `Package:` resources resolve to package records by canonical name across repositories where declared via `artDependencies`.
 
 **Updated by:**
 

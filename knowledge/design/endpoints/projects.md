@@ -12,7 +12,7 @@
 
 Projects form the ownership graph used to interpret the other Registry views. Top-level projects have no parent owner; child projects refer to their owner by the kind-qualified project name.
 
-`resources` is a nested array of partial resource data, not a second reference object. A partial carries the identity and locator fields a consumer needs in the project context, avoiding a join merely to find an owned resource. For package resources, `canonical` identifies the package and `path` locates it within the project's repository. Optional links provide direct code, website, or documentation destinations. `private` lets consumers distinguish resources that should not be resolved through npm.
+`resources` is a nested array of partial resource data, not a second reference object. A partial carries the identity and locator fields a consumer needs in the project context, avoiding a join merely to find an owned resource. For package resources, `canonical` identifies the package and `path` locates it within the package's repository (which may differ from the repository where the project is hosted for planning-side projects). Optional links provide direct code, website, or documentation destinations. `private` lets consumers distinguish resources that should not be resolved through npm.
 
 ## References
 
