@@ -635,6 +635,18 @@
       "version": "0.1.1"
     },
     {
+      "name": "Package: Prettier Config Astro",
+      "canonical": "@noodlestan/prettier-config-astro",
+      "owner": "Project: Noodlestan Workspace Tooling",
+      "repository": "noodlestan/workspace-tooling",
+      "license": "MIT",
+      "keywords": ["prettier", "astro", "formatting", "tooling", "configs"],
+      "dependencies": ["@noodlestan/prettier-config@0.1.1"],
+      "peerDependencies": ["prettier@^3.9.10", "prettier-plugin-astro@^1.1.0"],
+      "devDependencies": [],
+      "version": "0.1.1"
+    },
+    {
       "name": "Package: TS Config",
       "canonical": "@noodlestan/tsconfig",
       "owner": "Project: Noodlestan Workspace Tooling",

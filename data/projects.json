@@ -404,6 +404,12 @@
           "private": false
         },
         {
+          "name": "Package: Prettier Config Astro",
+          "canonical": "@noodlestan/prettier-config-astro",
+          "path": "configs/prettier-config-astro",
+          "private": false
+        },
+        {
           "name": "Package: TS Config",
           "canonical": "@noodlestan/tsconfig",
           "path": "configs/tsconfig",
