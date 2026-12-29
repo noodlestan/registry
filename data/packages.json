@@ -1,6 +1,6 @@
 {
   "schema": "noodlestan.registry.packages/1",
-  "snapshot": "2026-12-03",
+  "snapshot": "2026-12-29",
   "packages": [
     {
       "name": "Package: Bundler",
@@ -647,6 +647,70 @@
       "version": "0.2.1"
     },
     {
+      "name": "Package: Lang TS Extract",
+      "canonical": "@purrception/lang-ts-extract",
+      "owner": "Project: Purrception",
+      "repository": "noodlestan/purrception",
+      "license": "MIT",
+      "keywords": ["cli", "typescript", "metadata", "extraction", "source-code", "heuristics"],
+      "dependencies": [
+        "@purrception/primitives@0.1.0",
+        "@purrception/lang-ts@0.1.1",
+        "typescript@5.9.3"
+      ],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Package: Source FS",
+      "canonical": "@purrception/source-fs",
+      "owner": "Project: Purrception",
+      "repository": "noodlestan/purrception",
+      "license": "MIT",
+      "keywords": ["cli", "file-system", "metadata", "extraction", "source-code", "heuristics"],
+      "dependencies": ["@purrception/primitives@0.1.0", "chokidar@5.0.0", "perfect-debounce@2.1.0"],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Package: Lang TS",
+      "canonical": "@purrception/lang-ts",
+      "owner": "Project: Purrception",
+      "repository": "noodlestan/purrception",
+      "license": "MIT",
+      "keywords": [
+        "library",
+        "typescript",
+        "language",
+        "metadata",
+        "extraction",
+        "source-code",
+        "heuristics"
+      ],
+      "dependencies": ["@purrception/primitives@0.1.0"],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
+      "name": "Package: Primitives",
+      "canonical": "@purrception/primitives",
+      "owner": "Project: Purrception",
+      "repository": "noodlestan/purrception",
+      "license": "MIT",
+      "keywords": [
+        "library",
+        "primitives",
+        "schemas",
+        "metadata",
+        "extraction",
+        "source-code",
+        "heuristics"
+      ],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": []
+    },
+    {
       "name": "Package: Purrfiles Entities",
       "canonical": "@noodlestan/purrfiles-entities",
       "owner": "Project: Purrfiles",
@@ -674,6 +738,135 @@
       "peerDependencies": [],
       "devDependencies": ["vitest@5.0.5"],
       "version": "0.0.1"
+    },
+    {
+      "name": "Package: Client Babel",
+      "canonical": "@purrpose/client-babel",
+      "owner": "Project: Purrpose",
+      "repository": "noodlestan/purrpose",
+      "license": "MIT",
+      "keywords": ["library", "jsx", "tsx", "babel", "solidjs"],
+      "dependencies": [],
+      "peerDependencies": ["@babel/standalone@^7.29.7", "assert@^2.1.0"],
+      "devDependencies": ["@types/babel__standalone@7.1.9"]
+    },
+    {
+      "name": "Package: Client Babel Preset Solid JS",
+      "canonical": "@purrpose/client-babel-preset-solidjs",
+      "owner": "Project: Purrpose",
+      "repository": "noodlestan/purrpose",
+      "license": "MIT",
+      "keywords": ["library", "jsx", "babel", "solidjs"],
+      "dependencies": [],
+      "peerDependencies": [
+        "@purrpose/client-babel@^0.0.11",
+        "babel-plugin-jsx-dom-expressions@^0.40.7",
+        "solid-js@^1.9.17"
+      ],
+      "devDependencies": ["vite-plugin-solid@2.11.14", "vite-plugin-solid-svg@0.8.1"]
+    },
+    {
+      "name": "Package: Solid Shiki Service",
+      "canonical": "@purrpose/solid-shiki-service",
+      "owner": "Project: Purrpose",
+      "repository": "noodlestan/purrpose",
+      "license": "MIT",
+      "keywords": ["library", "shiki", "syntax-highlighting", "solidjs"],
+      "dependencies": ["@no-comply/solid-primitives@0.0.12"],
+      "peerDependencies": ["prettier@^3.9.10", "shiki@^4.3.0", "solid-js@^1.9.17"],
+      "devDependencies": ["vite-plugin-solid@2.11.14", "vite-plugin-solid-svg@0.8.1"]
+    },
+    {
+      "name": "Package: Astro Components",
+      "canonical": "@purrtrait/astro-components",
+      "owner": "Project: Purrtrait",
+      "repository": "noodlestan/purrtrait",
+      "license": "MIT",
+      "keywords": ["library", "rendering", "astro", "documentation"],
+      "dependencies": [
+        "@purrtrait/code-renderer@0.0.11",
+        "@purrtrait/jsdoc-renderer@0.0.2",
+        "@purrtrait/lang-ts@0.0.12",
+        "marked@18.1.2"
+      ],
+      "peerDependencies": ["astro@^7.4.2", "shiki@^4"],
+      "devDependencies": [
+        "@noodlestan/prettier-config-astro@0.1.1",
+        "@purrception/lang-ts@0.1.1",
+        "prettier-plugin-astro@1.1.0"
+      ]
+    },
+    {
+      "name": "Package: Client TSX",
+      "canonical": "@purrtrait/client-tsx",
+      "owner": "Project: Purrtrait",
+      "repository": "noodlestan/purrtrait",
+      "license": "MIT",
+      "keywords": ["library", "tsx", "code-rendering", "metadata", "visualization", "rendering"],
+      "dependencies": [],
+      "peerDependencies": ["typescript@^5.9.3"],
+      "devDependencies": ["vite-plugin-solid@2.11.14"],
+      "version": "0.0.11"
+    },
+    {
+      "name": "Package: Code Renderer",
+      "canonical": "@purrtrait/code-renderer",
+      "owner": "Project: Purrtrait",
+      "repository": "noodlestan/purrtrait",
+      "license": "MIT",
+      "keywords": ["library", "code-visualization", "metadata", "visualization", "rendering"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.0.11"
+    },
+    {
+      "name": "Package: JSDoc Renderer",
+      "canonical": "@purrtrait/jsdoc-renderer",
+      "owner": "Project: Purrtrait",
+      "repository": "noodlestan/purrtrait",
+      "license": "MIT",
+      "keywords": ["library", "jsdoc", "metadata", "visualization", "rendering"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": ["@purrception/lang-ts@0.1.1"],
+      "version": "0.0.2"
+    },
+    {
+      "name": "Package: Lang TS",
+      "canonical": "@purrtrait/lang-ts",
+      "owner": "Project: Purrtrait",
+      "repository": "noodlestan/purrtrait",
+      "license": "MIT",
+      "keywords": ["library", "typescript", "metadata", "visualization", "rendering"],
+      "dependencies": ["@purrception/lang-ts@0.1.1", "@purrtrait/code-renderer@0.0.11"],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.0.12"
+    },
+    {
+      "name": "Package: Solid Code",
+      "canonical": "@purrtrait/solid-code",
+      "owner": "Project: Purrtrait",
+      "repository": "noodlestan/purrtrait",
+      "license": "MIT",
+      "keywords": ["library", "solidjs", "metadata", "visualization", "rendering"],
+      "dependencies": ["@purrtrait/code-renderer@*", "@purrtrait/lang-ts@*"],
+      "peerDependencies": ["solid-js@^1.9.17"],
+      "devDependencies": ["vite-plugin-solid@2.11.14", "vite-plugin-solid-svg@0.8.1"],
+      "version": "0.0.13"
+    },
+    {
+      "name": "Package: View TSX",
+      "canonical": "@purrtrait/view-tsx",
+      "owner": "Project: Purrtrait",
+      "repository": "noodlestan/purrtrait",
+      "license": "MIT",
+      "keywords": ["library", "tsx", "metadata", "visualization", "rendering"],
+      "dependencies": ["@purrtrait/client-tsx@*"],
+      "peerDependencies": ["typescript@^5.9.3"],
+      "devDependencies": ["vite-plugin-solid@2.11.14"],
+      "version": "0.0.11"
     }
   ]
 }

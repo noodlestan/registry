@@ -1,6 +1,6 @@
 {
   "schema": "noodlestan.registry.projects/1",
-  "snapshot": "2026-11-04",
+  "snapshot": "2026-12-29",
   "projects": [
     {
       "name": "Project: Art Boards",
@@ -419,7 +419,32 @@
       "owner": "Project: Noodlestan Management",
       "code": "https://github.com/noodlestan/purrception",
       "repository": "Repository: Purrception",
-      "resources": []
+      "resources": [
+        {
+          "name": "Package: Lang TS Extract",
+          "canonical": "@purrception/lang-ts-extract",
+          "path": "cli/lang-ts-extract",
+          "private": false
+        },
+        {
+          "name": "Package: Source FS",
+          "canonical": "@purrception/source-fs",
+          "path": "cli/source-fs",
+          "private": false
+        },
+        {
+          "name": "Package: Lang TS",
+          "canonical": "@purrception/lang-ts",
+          "path": "libs/lang-ts",
+          "private": false
+        },
+        {
+          "name": "Package: Primitives",
+          "canonical": "@purrception/primitives",
+          "path": "libs/primitives",
+          "private": false
+        }
+      ]
     },
     {
       "name": "Project: Purrfect",
@@ -462,7 +487,26 @@
       "owner": "Project: Noodlestan Management",
       "code": "https://github.com/noodlestan/purrpose",
       "repository": "Repository: Purrpose",
-      "resources": []
+      "resources": [
+        {
+          "name": "Package: Client Babel",
+          "canonical": "@purrpose/client-babel",
+          "path": "libs/client-babel",
+          "private": false
+        },
+        {
+          "name": "Package: Client Babel Preset Solid JS",
+          "canonical": "@purrpose/client-babel-preset-solidjs",
+          "path": "libs/client-babel-preset-solidjs",
+          "private": false
+        },
+        {
+          "name": "Package: Solid Shiki Service",
+          "canonical": "@purrpose/solid-shiki-service",
+          "path": "libs/solid-shiki-service",
+          "private": false
+        }
+      ]
     },
     {
       "name": "Project: Purrtrait",
@@ -472,7 +516,50 @@
       "owner": "Project: Noodlestan Management",
       "code": "https://github.com/noodlestan/purrtrait",
       "repository": "Repository: Purrtrait",
-      "resources": []
+      "resources": [
+        {
+          "name": "Package: Astro Components",
+          "canonical": "@purrtrait/astro-components",
+          "path": "libs/astro-components",
+          "private": false
+        },
+        {
+          "name": "Package: Client TSX",
+          "canonical": "@purrtrait/client-tsx",
+          "path": "libs/client-tsx",
+          "private": false
+        },
+        {
+          "name": "Package: Code Renderer",
+          "canonical": "@purrtrait/code-renderer",
+          "path": "libs/code-renderer",
+          "private": false
+        },
+        {
+          "name": "Package: JSDoc Renderer",
+          "canonical": "@purrtrait/jsdoc-renderer",
+          "path": "libs/jsdoc-renderer",
+          "private": false
+        },
+        {
+          "name": "Package: Lang TS",
+          "canonical": "@purrtrait/lang-ts",
+          "path": "libs/lang-ts",
+          "private": false
+        },
+        {
+          "name": "Package: Solid Code",
+          "canonical": "@purrtrait/solid-code",
+          "path": "libs/solid-code",
+          "private": false
+        },
+        {
+          "name": "Package: View TSX",
+          "canonical": "@purrtrait/view-tsx",
+          "path": "libs/view-tsx",
+          "private": false
+        }
+      ]
     },
     {
       "name": "Project: Registry",
