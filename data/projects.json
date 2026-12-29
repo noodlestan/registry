@@ -331,9 +331,63 @@
           "private": false
         },
         {
-          "name": "Package: Unit Tests Conventions",
-          "canonical": "@noodlestan/conventions-unit-tests",
-          "path": "packages/unit-tests",
+          "name": "Package: TypeScript Testing Conventions",
+          "canonical": "@noodlestan/conventions-typescript-testing",
+          "path": "packages/typescript-testing",
+          "private": false
+        },
+        {
+          "name": "Package: Convention Package Conventions",
+          "canonical": "@noodlestan/conventions-conventions",
+          "path": "packages/conventions",
+          "private": false
+        },
+        {
+          "name": "Package: Package Conventions",
+          "canonical": "@noodlestan/conventions-package",
+          "path": "packages/package",
+          "private": false
+        },
+        {
+          "name": "Package: Repository Conventions",
+          "canonical": "@noodlestan/conventions-repository",
+          "path": "packages/repository",
+          "private": false
+        },
+        {
+          "name": "Package: Knowledge Conventions",
+          "canonical": "@noodlestan/conventions-knowledge",
+          "path": "packages/knowledge",
+          "private": false
+        },
+        {
+          "name": "Package: NPM Manifest Conventions",
+          "canonical": "@noodlestan/conventions-npm-manifest",
+          "path": "packages/npm-manifest",
+          "private": false
+        },
+        {
+          "name": "Package: Application Conventions",
+          "canonical": "@noodlestan/conventions-application",
+          "path": "packages/application",
+          "private": false
+        },
+        {
+          "name": "Package: Library Conventions",
+          "canonical": "@noodlestan/conventions-library",
+          "path": "packages/library",
+          "private": false
+        },
+        {
+          "name": "Package: Project Package Conventions",
+          "canonical": "@noodlestan/conventions-project-package",
+          "path": "packages/project-package",
+          "private": false
+        },
+        {
+          "name": "Package: Project Repository Conventions",
+          "canonical": "@noodlestan/conventions-project-repository",
+          "path": "packages/project-repository",
           "private": false
         }
       ]

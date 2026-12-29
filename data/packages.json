@@ -509,7 +509,7 @@
       "dependencies": [],
       "peerDependencies": [],
       "devDependencies": [],
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "Package: JSX Conventions",
@@ -518,10 +518,10 @@
       "repository": "noodlestan/conventions",
       "license": "MIT",
       "keywords": ["jsx", "typescript", "conventions", "style-guide"],
-      "dependencies": ["@noodlestan/conventions-typescript@*"],
+      "dependencies": ["@noodlestan/conventions-typescript@0.2.0"],
       "peerDependencies": [],
       "devDependencies": [],
-      "version": "0.0.1"
+      "version": "0.2.0"
     },
     {
       "name": "Package: SolidJS Conventions",
@@ -530,10 +530,10 @@
       "repository": "noodlestan/conventions",
       "license": "MIT",
       "keywords": ["solidjs", "typescript", "conventions", "style-guide"],
-      "dependencies": ["@noodlestan/conventions-jsx@*"],
+      "dependencies": ["@noodlestan/conventions-jsx@0.2.0"],
       "peerDependencies": [],
       "devDependencies": [],
-      "version": "0.0.1"
+      "version": "0.2.0"
     },
     {
       "name": "Package: SCSS Conventions",
@@ -545,7 +545,7 @@
       "dependencies": [],
       "peerDependencies": [],
       "devDependencies": [],
-      "version": "0.0.1"
+      "version": "0.2.0"
     },
     {
       "name": "Package: Commits Conventions",
@@ -558,6 +558,134 @@
       "peerDependencies": [],
       "devDependencies": [],
       "version": "0.0.1"
+    },
+    {
+      "name": "Package: TypeScript Testing Conventions",
+      "canonical": "@noodlestan/conventions-typescript-testing",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["typescript-testing", "conventions", "style-guide"],
+      "dependencies": ["@noodlestan/conventions-typescript@0.2.0"],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.2.1"
+    },
+    {
+      "name": "Package: Convention Package Conventions",
+      "canonical": "@noodlestan/conventions-conventions",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["conventions", "authoring"],
+      "dependencies": ["@noodlestan/conventions-package@0.2.0"],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.2.0"
+    },
+    {
+      "name": "Package: Package Conventions",
+      "canonical": "@noodlestan/conventions-package",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["tooling", "scaffold", "conventions"],
+      "dependencies": ["@noodlestan/conventions-knowledge@0.2.0"],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.2.0"
+    },
+    {
+      "name": "Package: Repository Conventions",
+      "canonical": "@noodlestan/conventions-repository",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["tooling", "scaffold", "conventions"],
+      "dependencies": ["@noodlestan/conventions-package@0.2.0"],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.2.0"
+    },
+    {
+      "name": "Package: Knowledge Conventions",
+      "canonical": "@noodlestan/conventions-knowledge",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["knowledge", "documentation", "architecture", "conventions"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.2.0"
+    },
+    {
+      "name": "Package: NPM Manifest Conventions",
+      "canonical": "@noodlestan/conventions-npm-manifest",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["tooling", "scaffold", "conventions"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.2.0"
+    },
+    {
+      "name": "Package: Application Conventions",
+      "canonical": "@noodlestan/conventions-application",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["tooling", "conventions"],
+      "dependencies": ["@noodlestan/conventions-package@0.2.0"],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.2.0"
+    },
+    {
+      "name": "Package: Library Conventions",
+      "canonical": "@noodlestan/conventions-library",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["tooling", "scaffold", "conventions"],
+      "dependencies": ["@noodlestan/conventions-package@0.2.0"],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.2.0"
+    },
+    {
+      "name": "Package: Project Package Conventions",
+      "canonical": "@noodlestan/conventions-project-package",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["tooling", "scaffold", "conventions"],
+      "dependencies": [
+        "@noodlestan/conventions-npm-manifest@0.2.0",
+        "@noodlestan/conventions-package@0.2.0"
+      ],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.2.0"
+    },
+    {
+      "name": "Package: Project Repository Conventions",
+      "canonical": "@noodlestan/conventions-project-repository",
+      "owner": "Project: Noodlestan Conventions",
+      "repository": "noodlestan/conventions",
+      "license": "MIT",
+      "keywords": ["tooling", "scaffold", "conventions"],
+      "dependencies": [
+        "@noodlestan/conventions-knowledge@0.2.0",
+        "@noodlestan/conventions-npm-manifest@0.2.0",
+        "@noodlestan/conventions-package@0.2.0",
+        "@noodlestan/conventions-repository@0.2.0"
+      ],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.2.0"
     },
     {
       "name": "Package: Unit Tests Conventions",
