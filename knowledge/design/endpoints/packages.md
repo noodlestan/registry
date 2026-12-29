@@ -69,7 +69,13 @@ Package
 ## Consumers
 
 - Commons Registry Indexer — publishes the endpoint.
-- Commons Registry Peer — validates repository and package manifest dependencies against the packages endpoint: alerts, blocks, and/or fixes stale dependencies.
+- Commons Registry Peer — validates repository and package manifest dependencies against the packages endpoint, with these semantics exactly:
+  - Only dependencies whose npm scope is a Registry namespace canonical (from `data/namespaces.json`) are gated; unscoped names and dependencies under external or non-Registry scopes produce no finding, ever.
+  - The gate applies to `dependencies`, `peerDependencies`, and `devDependencies` in root and package manifests.
+  - An in-scope dependency absent from this packages view (matched by canonical name) blocks as an error: the consumer must publish the package or remove the dependency.
+  - An in-scope dependency present with a `version` newer than the declared base version alerts the consumer to upgrade, naming the declared and available versions; the alert is a warning only and never blocks.
+  - An in-scope dependency present without a `version` produces no finding, and a declared range that cannot be parsed to a base version (`workspace:`, `latest`, `file:`, `npm:` aliases, dist-tags, `*` or x-ranges, empty) is skipped silently with no finding.
+  - Peer never auto-fixes these findings: it reports them for the consumer to publish, remove, or upgrade.
 
 ## Deferred
 
