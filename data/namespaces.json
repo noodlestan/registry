@@ -109,6 +109,14 @@
       "description": "TSX rendering libraries (`client-tsx`, `code-renderer`, `lang-ts`, `solid-code`, `view-tsx`).",
       "owner": "Project: Purrtrait",
       "repositories": ["Repository: Purrtrait"]
+    },
+    {
+      "name": "Namespace: Stickfoo",
+      "canonical": "@stickfoo",
+      "purpose": "Identify the Stickfoo family of music applications.",
+      "description": "Stickfoo project planning and its application packages.",
+      "owner": "Project: Stickfoo Project",
+      "repositories": ["Repository: Stickfoo Metro"]
     }
   ]
 }
