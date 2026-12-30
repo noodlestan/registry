@@ -102,6 +102,30 @@
       "version": "0.0.3"
     },
     {
+      "name": "Package: Art Lib Logger",
+      "canonical": "@art-lib/logger",
+      "owner": "Project: Art Lib",
+      "repository": "noodlestan/art-lib",
+      "license": "MIT",
+      "keywords": ["library", "logging", "messages", "art", "terminal-apps"],
+      "dependencies": [],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.0.5"
+    },
+    {
+      "name": "Package: Art Lib Operations",
+      "canonical": "@art-lib/operations",
+      "owner": "Project: Art Lib",
+      "repository": "noodlestan/art-lib",
+      "license": "MIT",
+      "keywords": ["library", "operations", "cli", "tooling", "art", "terminal-apps"],
+      "dependencies": ["@art-lib/logger@0.0.5"],
+      "peerDependencies": [],
+      "devDependencies": [],
+      "version": "0.0.4"
+    },
+    {
       "name": "Package: Parser",
       "canonical": "@art-md/parser",
       "owner": "Project: Art MD",

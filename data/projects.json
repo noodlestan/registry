@@ -98,6 +98,18 @@
           "canonical": "@art-lib/fs-records",
           "path": "libs/fs-records",
           "private": false
+        },
+        {
+          "name": "Package: Art Lib Logger",
+          "canonical": "@art-lib/logger",
+          "path": "libs/logger",
+          "private": false
+        },
+        {
+          "name": "Package: Art Lib Operations",
+          "canonical": "@art-lib/operations",
+          "path": "libs/operations",
+          "private": false
         }
       ]
     },
