@@ -163,6 +163,14 @@
       "owner": "Project: Registry"
     },
     {
+      "name": "Repository: Stickfoo Metro",
+      "canonical": "noodlestan/stickfoo-metro",
+      "remote": "git@github.com:noodlestan/stickfoo-metro.git",
+      "purpose": "Host and manage the Stickfoo Metro application packages and source code.",
+      "description": "Monorepo for the Stickfoo Metro application packages, beginning with the first metronome application.",
+      "owner": "Project: Metro One"
+    },
+    {
       "name": "Repository: Workspace Tooling",
       "canonical": "noodlestan/workspace-tooling",
       "remote": "git@github.com:noodlestan/workspace-tooling.git",

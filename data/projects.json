@@ -472,6 +472,23 @@
       ]
     },
     {
+      "name": "Project: Metro One",
+      "purpose": "Plan and coordinate the Metro One application.",
+      "description": "Planning artefacts for the Metro One metronome application.",
+      "keywords": ["metronome", "music", "solidjs"],
+      "owner": "Project: Stickfoo Project",
+      "code": "https://github.com/noodlestan/stickfoo-metro",
+      "repository": "Repository: Stickfoo Project",
+      "resources": [
+        {
+          "name": "Package: Metro One",
+          "canonical": "@stickfoo/metro-one",
+          "path": "apps/one",
+          "private": true
+        }
+      ]
+    },
+    {
       "name": "Project: Purrception",
       "purpose": "Extract and compose metadata from source code and artefacts.",
       "description": "Collection of abstractions and tools for building metadata extraction pipelines from local and remote sources using heuristics, schemas, and factories.",
