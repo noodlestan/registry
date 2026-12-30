@@ -1,13 +1,13 @@
 {
   "name": "noodlestan/registry",
   "version": "0.1.0",
-  "description": "Noodlestan registry views (namespaces, repositories, projects) published as raw JSON endpoints.",
+  "description": "Repository holding JSON views and JSON schemas, served through raw GitHub endpoints.",
   "keywords": [
     "registry",
     "governance",
     "json-api"
   ],
-  "author": "Noodlestan",
+  "author": "Noodlestan Collective",
   "license": "MIT",
   "repository": {
     "type": "git",
