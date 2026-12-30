@@ -171,6 +171,14 @@
       "owner": "Project: Metro One"
     },
     {
+      "name": "Repository: Stickfoo Project",
+      "canonical": "noodlestan/stickfoo-project",
+      "remote": "git@github.com:noodlestan/stickfoo-project.git",
+      "purpose": "Host and manage the Stickfoo project planning artefacts.",
+      "description": "Planning repository for the Stickfoo project and the planning artefacts for its implementation repositories.",
+      "owner": "Project: Stickfoo Project"
+    },
+    {
       "name": "Repository: Workspace Tooling",
       "canonical": "noodlestan/workspace-tooling",
       "remote": "git@github.com:noodlestan/workspace-tooling.git",
