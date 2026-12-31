@@ -48,6 +48,7 @@ App setup, key storage, minting behaviour, and known limits are documented in th
 - **$** `npm run lint` — Lint markdown files.
 - **$** `npm run lint:fix` — Fix formatting and lint issues.
 - **$** `npm run ci` — Run all CI scripts in all packages.
+- **$** `npm run peer:check` — Enforce Noodlestan Commons conventions.
 
 ## License
 

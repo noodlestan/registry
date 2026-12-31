@@ -4,5 +4,7 @@ pre-commit:
   follow: true
   parallel: false
   commands:
+    peer:
+      run: npm run peer:check
     ci:
       run: npm run ci

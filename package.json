@@ -39,9 +39,11 @@
     "ci": "npm run ci:root",
     "indexer:refresh": "commons-indexer-cli refresh",
     "indexer:refresh:repository": "commons-indexer-cli refresh --repository",
-    "indexer:refresh:scheduled": "commons-indexer-cli refresh"
+    "indexer:refresh:scheduled": "commons-indexer-cli refresh",
+    "peer:check": "commons-peer-cli check"
   },
   "devDependencies": {
+    "@noodle-commons/peer": "0.1.0",
     "@noodlestan/prettier-config": "0.1.1",
     "lefthook": "2.2.2",
     "prettier": "3.9.10",
