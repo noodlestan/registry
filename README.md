@@ -23,6 +23,24 @@ JSON views of Noodlestan identity and dependency sets — namespaces, repositori
 - The payload's `schema` field identifies the view version; the endpoint URLs never move.
 - Authoring sources and acceptance rules: the registry views specs attached to Plan: POC Manifest Registry.
 
+## Refreshing the views
+
+The [Commons Indexer](https://github.com/noodlestan/commons/tree/main/cli/indexer) is installed in this repository as a devDependency (`@noodle-commons/indexer`) and operated only through the `package.json` entries — never run the binary directly or from another directory:
+
+- `npm run indexer:refresh` — manual full rebuild of all five views.
+- `npm run indexer:refresh:repository -- <canonical>` — repository push trigger; the slug is validated and the full rebuild still runs.
+- `npm run indexer:refresh:scheduled` — scheduled backstop, the same full refresh.
+
+### Live refresh authentication
+
+Mint a short-lived GitHub App installation token per run with this repository's script and capture it into `GITHUB_TOKEN` (never persist or log the token, never pass it as a CLI argument):
+
+```bash
+GITHUB_TOKEN=$(node scripts/mint-installation-token.mjs ~/.config/noodlestan/indexer.pem <client-id> <installation-id>) npm run indexer:refresh
+```
+
+App setup, key storage, minting behaviour, and known limits are documented in the [Indexer installation design](https://github.com/noodlestan/commons/blob/main/cli/indexer/knowledge/design/installation.md) in Commons.
+
 ## Development
 
 ### Scripts
