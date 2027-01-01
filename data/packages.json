@@ -233,15 +233,35 @@
     },
     {
       "name": "Package: Codec",
-      "canonical": "@art-md/codec-tests",
+      "canonical": "@art-md/codec",
       "owner": "Project: Art MD",
       "repository": "noodlestan/art-md",
       "license": "MIT",
-      "keywords": ["art", "markdown", "testing"],
-      "dependencies": ["@art-md/codec@0.0.5"],
+      "keywords": [
+        "library",
+        "codec",
+        "parser",
+        "serializer",
+        "art",
+        "markdown",
+        "ast",
+        "structured-data",
+        "agent-instructions"
+      ],
+      "dependencies": [
+        "@art-md/primitives@0.0.9",
+        "@art-md/constructs@0.0.11",
+        "@art-md/parser@0.0.10",
+        "@art-md/serializer@0.0.9"
+      ],
       "peerDependencies": [],
-      "devDependencies": ["tsx@4.23.15"],
-      "version": "0.0.2"
+      "devDependencies": [
+        "@noodlestan/purrfiles-extract@0.0.4",
+        "@purrception/source-fs@0.1.1",
+        "tsx@4.23.15",
+        "vitest@5.0.5"
+      ],
+      "version": "0.0.8"
     },
     {
       "name": "Package: Spec",
